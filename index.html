@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frequência da Equipe · Portoex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --surface2:#eaeef5; --line:#d5dce8; --fg:#16223a; --muted:#5d6a82;
+  --navy:#1A3A6E; --navy-fg:#ffffff; --accent:#E8611A; --accent-soft:#fde7da; --sel:#fff3ea;
+  --hol:#fbe3e3; --hol-t:#b42318;
+  --ok:#1f8a4c; --bad:#c62f2f; --warn:#b97400;
+  --c-P:#d9f1e2; --t-P:#17663a; --c-FA:#f9d4d4; --t-FA:#a11d1d; --c-AT:#fde9c2; --t-AT:#875400;
+  --c-FE:#d6e5fb; --t-FE:#1d4f9c; --c-FO:#e3e6ec; --t-FO:#47526a; --c-H:#d3f0ef; --t-H:#0f6764;
+  --c-LT:#e7ddf5; --t-LT:#5a3a8c; --c-AP:#fde0cd; --t-AP:#a5420c; --c-AF:#f3dbe6; --t-AF:#8a2c56;
+  --f1:#1A3A6E; --f2:#E8611A; --f3:#3c8dbc; --f4:#8aa2c8; --f5:#c9a227; --f6:#6b8e5a;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.top{background:var(--navy);color:var(--navy-fg);position:sticky;top:0;z-index:20}
+.top-in{max-width:1500px;margin:0 auto;padding:10px 16px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
+.brand{display:flex;align-items:baseline;gap:10px;padding-bottom:10px}
+.brand b{font-family:var(--display);font-size:24px;letter-spacing:.02em;font-weight:700}
+.brand span{font-size:12px;opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0}
+.tab{background:none;border:0;color:var(--navy-fg);opacity:.72;padding:10px 14px;font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{opacity:1;border-bottom-color:var(--accent)}
+.who{padding-bottom:10px;font-size:13px;display:flex;gap:10px;align-items:center}
+.who button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:5px;padding:3px 10px;cursor:pointer}
+.demo{background:#fff4d6;color:#6b4b00;text-align:center;padding:6px 16px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1500px;margin:0 auto;padding:18px 16px 60px}
+h2{font-family:var(--display);font-size:26px;font-weight:700;margin:0;letter-spacing:.01em}
+h3{font-family:var(--display);font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar .grow{flex:1}
+.sub{color:var(--muted);font-size:13px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--navy)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn.danger{color:var(--bad)}
+.btn.hol{border-color:var(--hol-t);color:var(--hol-t)}
+.btn.hol.on{background:var(--hol-t);color:#fff}
+input[type=date],input[type=month],input[type=text],input[type=password],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 10px;min-width:0}
+textarea{width:100%;resize:vertical}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:var(--display);font-size:22px;color:var(--fg);margin-bottom:6px}
+.code{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 6px;border-radius:4px;font-weight:600;font-size:12px;letter-spacing:.02em}
+.k-P{background:var(--c-P);color:var(--t-P)} .k-FA{background:var(--c-FA);color:var(--t-FA)} .k-AT{background:var(--c-AT);color:var(--t-AT)}
+.k-FE{background:var(--c-FE);color:var(--t-FE)} .k-FO{background:var(--c-FO);color:var(--t-FO)} .k-H{background:var(--c-H);color:var(--t-H)}
+.k-LT{background:var(--c-LT);color:var(--t-LT)} .k-AP{background:var(--c-AP);color:var(--t-AP)} .k-AF{background:var(--c-AF);color:var(--t-AF)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi .v{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .d{font-size:12px;color:var(--muted)}
+.kpi.hl{border-color:var(--accent);background:var(--accent-soft)}
+/* nomes inativos */
+.inativo{background:#000!important;color:#ff2b2b!important;font-weight:800!important}
+/* grade */
+.dias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dchip{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 12px;display:flex;gap:8px;align-items:baseline}
+.dchip b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.dchip span{font-size:12px;color:var(--muted)}
+.dchip.main{border-color:var(--navy);background:var(--navy);color:#fff}
+.dchip.main span{color:#fff;opacity:.85}
+.lanc{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.lanc .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lanc .dia{font-family:var(--display);font-size:22px;font-weight:700;min-width:210px}
+.lanc .dia small{display:block;font-family:var(--body);font-size:12px;font-weight:500;color:var(--muted)}
+.pincel{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pincel button{border:1px solid var(--line);background:var(--surface2);border-radius:4px;padding:4px 0;width:42px;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+.pincel button[aria-pressed="true"]{outline:2px solid var(--fg);outline-offset:1px}
+.pincel .lbl{font-size:12px;color:var(--muted);margin-right:4px}
+.gwrap{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);max-height:70vh}
+table.g{border-collapse:separate;border-spacing:0;font-size:12px;font-variant-numeric:tabular-nums}
+table.g th,table.g td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;text-align:center;height:28px}
+table.g thead th{position:sticky;top:0;background:var(--surface2);z-index:2;font-weight:600;min-width:34px;padding:2px;cursor:pointer;user-select:none}
+table.g thead th.we{color:var(--accent)}
+table.g thead th.hol{background:var(--hol);color:var(--hol-t)}
+table.g thead th.sel{background:var(--accent);color:#fff}
+table.g thead th .ft{font-size:9px;font-weight:800;letter-spacing:.04em}
+table.g .nmc{position:sticky;left:0;background:var(--surface);z-index:1;text-align:left;padding:0 10px;min-width:220px;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;cursor:default}
+table.g thead .nmc{z-index:3;background:var(--surface2)}
+table.g tr.fh td{background:var(--navy);color:var(--navy-fg);text-align:left;padding:0 10px;font-family:var(--display);letter-spacing:.06em;font-size:14px}
+table.g tr.fh td:first-child{position:sticky;left:0;z-index:1}
+table.g td.cell{cursor:pointer;position:relative;min-width:34px}
+table.g td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
+table.g td.cell.we{background:var(--surface2)}
+table.g td.cell.hol{background:var(--hol)}
+table.g td.cell.sel{background:var(--sel);box-shadow:inset 1px 0 0 var(--accent),inset -1px 0 0 var(--accent)}
+table.g td.cell.na{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--surface2) 4px 6px);cursor:default}
+table.g td.cell.na:hover{outline:none}
+table.g td.cell .code{min-width:26px;height:20px;padding:0 3px;font-size:11px}
+table.g td.cell.obs::after{content:"";position:absolute;top:2px;right:2px;border-top:6px solid var(--accent);border-left:6px solid transparent}
+table.g td.cell.pend{box-shadow:inset 0 -3px 0 var(--accent)}
+table.g td.tot{padding:0 6px;font-weight:600;background:var(--surface2);min-width:34px}
+table.g th.totc{cursor:default}
+.tag{display:inline-block;font-size:10px;padding:1px 5px;border-radius:3px;background:var(--accent-soft);color:var(--accent);font-weight:600;margin-left:6px;vertical-align:1px}
+.twrap{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+table.t th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--line);padding:8px;white-space:nowrap}
+table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right}
+table.t tr.total td{font-weight:700;border-top:2px solid var(--line)}
+table.t tbody tr.click{cursor:pointer}
+table.t tbody tr.click:hover{background:var(--surface2)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.pill.on{background:var(--c-P);color:var(--t-P)} .pill.off{background:#000;color:#ff2b2b;font-weight:800}
+.pill.ev-adm{background:var(--c-P);color:var(--t-P)} .pill.ev-dem{background:var(--c-FA);color:var(--t-FA)} .pill.ev-pro{background:var(--accent-soft);color:var(--accent)}
+.bad{color:var(--bad);font-weight:600} .warn{color:var(--warn);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-fg)}
+svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
+.scrim{position:fixed;inset:0;background:rgba(10,18,35,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:41;overflow-y:auto;padding:20px 16px;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+.drawer .hd{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.drawer .hd h2{flex:1}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.hist{border-left:3px solid var(--line);padding-left:12px;margin:6px 0 12px}
+.hist div{padding:6px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pop{position:fixed;z-index:41;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;width:min(350px,calc(100% - 32px));box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.codes{display:flex;flex-wrap:wrap;gap:4px}
+.codes button{border:1px solid var(--line);background:var(--surface2);border-radius:4px;padding:4px 0;width:44px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}
+.codes button[aria-pressed="true"]{border-color:transparent}
+.occ{font-size:13px;border-bottom:1px solid var(--line);padding:6px 0;display:flex;gap:8px;align-items:flex-start}
+.occ .dt{color:var(--muted);white-space:nowrap;min-width:74px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:6px;z-index:60;font-weight:500;max-width:calc(100% - 32px)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.note b{color:var(--fg)}
+.login{min-height:100vh;display:grid;place-items:center;background:var(--navy);padding:16px}
+.login form{background:var(--surface);border-radius:10px;padding:28px 24px;width:min(360px,100%);display:flex;flex-direction:column;gap:12px}
+.login h1{font-family:var(--display);font-size:30px;margin:0;color:var(--navy)}
+.login .err{color:var(--bad);font-size:13px;min-height:18px}
+</style>
+</head>
+<body>
+
+<!-- ======================= CONFIGURAÇÃO =======================
+  1) Cole aqui a configuração do seu projeto Firebase (Configurações do projeto > Seus apps > SDK).
+     Enquanto apiKey estiver "COLE_AQUI", o sistema roda em MODO DEMONSTRAÇÃO (dados só neste navegador).
+  2) Ajuste os usuários e senhas de acesso.
+============================================================== -->
+<script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDtCcj5tjXogtn97M6yKeasEpkT6Uc3bHo",
+  authDomain: "absenteismo-fc544.firebaseapp.com",
+  databaseURL: "https://absenteismo-fc544-default-rtdb.firebaseio.com",
+  projectId: "absenteismo-fc544",
+  storageBucket: "absenteismo-fc544.firebasestorage.app",
+  messagingSenderId: "382088454784",
+  appId: "1:382088454784:web:906fd1fcd8c08aa2cd7c65"
+};
+const USUARIOS = [
+  { usuario: "andre", senha: "portoex2026", nome: "André" }
+];
+const RAIZ = "frequencia"; // nó do Realtime Database onde tudo é gravado
+</script>
+
+<div id="login" class="login" hidden>
+  <form id="login-form" autocomplete="on">
+    <h1>PORTOEX</h1>
+    <div class="sub">Frequência da equipe · Logística interna</div>
+    <div class="fld"><label for="lg-u">Usuário</label><input type="text" id="lg-u" autocomplete="username" required></div>
+    <div class="fld"><label for="lg-s">Senha</label><input type="password" id="lg-s" autocomplete="current-password" required></div>
+    <div class="err" id="lg-err"></div>
+    <button class="btn pri" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+<div id="demo" class="demo" hidden>Modo demonstração: os dados ficam só neste navegador. Cole a configuração do Firebase no início do arquivo para gravar na nuvem.</div>
+<header class="top"><div class="top-in">
+  <div class="brand"><b>PORTOEX</b><span>Frequência da equipe</span></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="grade" aria-selected="true">Grade mensal</button>
+    <button class="tab" role="tab" data-tab="ind" aria-selected="false">Indicadores</button>
+    <button class="tab" role="tab" data-tab="equipe" aria-selected="false">Equipe</button>
+  </nav>
+  <div class="who"><span id="who-name"></span><button id="logout" type="button">Sair</button></div>
+</div></header>
+
+<main>
+  <div id="boot" class="empty"><b>Carregando equipe e histórico…</b></div>
+
+  <section id="v-grade" hidden>
+    <div class="bar">
+      <h2>Grade mensal</h2><div class="grow"></div>
+      <div class="seg" id="g-filter"><button data-f="todos" aria-pressed="true">Todos</button><button data-f="ativos" aria-pressed="false">Ativos</button><button data-f="inativos" aria-pressed="false">Inativos</button></div>
+      <button class="btn sm" id="g-prev" aria-label="Mês anterior">◀</button>
+      <input type="month" id="g-month">
+      <button class="btn sm" id="g-next" aria-label="Próximo mês">▶</button>
+      <button class="btn sm" id="g-csv">Baixar CSV</button>
+    </div>
+    <div class="dias" id="g-dias"></div>
+    <div class="lanc" id="g-lanc"></div>
+    <div class="bar" style="margin-bottom:8px"><div class="legend" id="g-legend"></div><div class="grow"></div><span class="sub">Clique no dia (cabeçalho) para selecionar. Com um código do pincel ativo, cada clique lança direto; sem pincel, abre o detalhe com observação.</span></div>
+    <div class="gwrap" id="g-wrap"><table class="g" id="g-table"></table></div>
+  </section>
+
+  <section id="v-ind" hidden>
+    <div class="bar">
+      <h2>Indicadores</h2><div class="grow"></div>
+      <div class="seg" id="i-mode"><button data-m="mes" aria-pressed="true">Mês</button><button data-m="periodo" aria-pressed="false">Período</button></div>
+      <span id="i-mes"><button class="btn sm" id="i-prev" aria-label="Mês anterior">◀</button> <input type="month" id="i-month"> <button class="btn sm" id="i-next" aria-label="Próximo mês">▶</button></span>
+      <span id="i-per" hidden><input type="date" id="i-de"> até <input type="date" id="i-ate"></span>
+      <select id="i-fn" aria-label="Filtrar função"></select>
+    </div>
+    <div class="kpis" id="i-kpis"></div>
+    <div class="stack">
+      <div class="panel"><h3>Quadro por função</h3><div class="twrap"><table class="t" id="i-fn-table"></table></div>
+        <p class="note">Promoção conta na função antiga até a véspera e na nova a partir da data da promoção. <b>Início</b> e <b>fim</b> = pessoas ativas no primeiro e no último dia do período (ou hoje, se o período ainda não acabou). <b>Médio</b> = média diária de ativos.</p></div>
+      <div class="grid2">
+        <div class="panel"><h3>Movimentações no período</h3><div class="twrap"><table class="t" id="i-mov"></table></div></div>
+        <div class="panel"><h3>Evolução mensal</h3><div id="i-chart"></div><div id="i-chart2"></div></div>
+      </div>
+      <div class="panel"><h3>Por colaborador</h3><div class="twrap"><table class="t" id="i-people"></table></div>
+        <p class="note"><b>Dias úteis</b> = segunda a sexta, menos feriados cadastrados, dentro do período em que a pessoa estava ativa. <b>Absenteísmo</b> = (faltas + atestados + luto) ÷ dias previstos de trabalho (P + H + AP + FA + AT + LT). Férias, folgas e afastamentos não entram na conta. <b>Turnover</b> = ((admissões + desligamentos) ÷ 2) ÷ quadro médio.</p></div>
+    </div>
+  </section>
+
+  <section id="v-equipe" hidden>
+    <div class="bar">
+      <h2>Equipe</h2><div class="grow"></div>
+      <div class="seg" id="e-filter"><button data-f="ativos" aria-pressed="true">Ativos</button><button data-f="deslig" aria-pressed="false">Inativos</button><button data-f="todos" aria-pressed="false">Todos</button></div>
+      <input type="text" id="e-search" placeholder="Buscar nome" aria-label="Buscar nome">
+      <button class="btn" id="e-funcoes">Funções</button>
+      <button class="btn" id="e-backup">Baixar backup</button>
+      <button class="btn pri" id="e-new">Novo colaborador</button>
+    </div>
+    <div class="panel"><div class="twrap"><table class="t" id="e-table"></table></div></div>
+  </section>
+</main>
+</div>
+<div id="overlay"></div>
+
+<script type="application/json" id="seed">{"colab":{"maristelo-de-jesus":{"nome":"MARISTELO DE JESUS","matricula":"","admissao":"","funcoes":[{"funcao":"LÍDER","inicio":"2025-09-29"}],"desligamento":"2026-03-11","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: D","obs":""},"joao-gabriel-o-soares":{"nome":"JOAO GABRIEL O. SOARES","matricula":"","admissao":"","funcoes":[{"funcao":"CONFERENTE","inicio":"2025-09-29"},{"funcao":"LÍDER","inicio":"2026-03-17","obs":"Promoção"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"otacilio-benedito-da-silva":{"nome":"OTACILIO BENEDITO DA SILVA","matricula":"","admissao":"","funcoes":[{"funcao":"LÍDER","inicio":"2025-09-29"}],"desligamento":"2026-08-31","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: DV","obs":""},"marcus-george-c-nascimento":{"nome":"MARCUS GEORGE C. NASCIMENTO","matricula":"","admissao":"","funcoes":[{"funcao":"ANALISTA","inicio":"2025-09-29"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"jose-aguinaldo-s-souza":{"nome":"JOSE AGUINALDO S SOUZA","matricula":"","admissao":"","funcoes":[{"funcao":"CONFERENTE","inicio":"2025-09-29"},{"funcao":"ANALISTA","inicio":"2026-07-20","obs":"Promoção"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"jean-gabriel-henicka-tormes":{"nome":"JEAN GABRIEL HENICKA TORMES","matricula":"","admissao":"2026-08-06","funcoes":[{"funcao":"AJUDANTE","inicio":"2026-08-06"},{"funcao":"CONFERENTE","inicio":"2026-08-24","obs":"Promoção"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"david-edison-silva-de-moraes":{"nome":"DAVID EDISON SILVA DE MORAES","matricula":"","admissao":"2026-05-28","funcoes":[{"funcao":"CONFERENTE","inicio":"2026-05-28"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"luis-fernando-jacinto":{"nome":"LUIS FERNANDO JACINTO","matricula":"","admissao":"2026-01-13","funcoes":[{"funcao":"CONFERENTE","inicio":"2026-01-13"}],"desligamento":"2026-08-22","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: DV","obs":""},"joao-eleu-rosa-goncalves":{"nome":"JOAO ELEU ROSA GONCALVES","matricula":"","admissao":"","funcoes":[{"funcao":"CONFERENTE","inicio":"2025-09-29"}],"desligamento":"2026-01-07","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: DV","obs":""},"joao-araujo-costa":{"nome":"JOAO ARAUJO COSTA","matricula":"","admissao":"","funcoes":[{"funcao":"CONFERENTE","inicio":"2025-09-29"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"guilherme-pereira-de-jesus":{"nome":"GUILHERME PEREIRA DE JESUS","matricula":"","admissao":"2026-03-26","funcoes":[{"funcao":"CONFERENTE","inicio":"2026-03-26"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"emanoel-lucas-silva-de-lima":{"nome":"EMANOEL LUCAS SILVA DE LIMA","matricula":"","admissao":"2026-04-01","funcoes":[{"funcao":"CONFERENTE","inicio":"2026-04-01"}],"desligamento":"2026-05-11","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: DV","obs":""},"abner-fernando-dos-santos":{"nome":"ABNER FERNANDO DOS SANTOS","matricula":"","admissao":"","funcoes":[{"funcao":"CONFERENTE","inicio":"2025-09-29"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"thierry-henry-lima-da-luz":{"nome":"THIERRY HENRY LIMA DA LUZ","matricula":"","admissao":"2026-07-13","funcoes":[{"funcao":"CONFERENTE","inicio":"2026-07-13"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"jose-francisco-dos-santos":{"nome":"JOSE FRANCISCO DOS SANTOS","matricula":"","admissao":"","funcoes":[{"funcao":"AJUDANTE","inicio":"2025-09-29"},{"funcao":"CONFERENTE","inicio":"2026-01-28","obs":"Promoção"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"joao-paulo-de-sousa":{"nome":"JOAO PAULO DE SOUSA","matricula":"","admissao":"","funcoes":[{"funcao":"AJUDANTE","inicio":"2025-09-29"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"alan-jordan-de-oliveira-silva":{"nome":"ALAN JORDAN DE OLIVEIRA SILVA","matricula":"","admissao":"2026-08-26","funcoes":[{"funcao":"AJUDANTE","inicio":"2026-08-26"}],"desligamento":"","tipoDeslig":"","obsDeslig":"","obs":""},"jacson-denio-clementino":{"nome":"JACSON DENIO CLEMENTINO","matricula":"","admissao":"","funcoes":[{"funcao":"AJUDANTE","inicio":"2025-09-29"}],"desligamento":"2026-03-02","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: D","obs":""},"marcos-david-de-oliveira-alves":{"nome":"MARCOS DAVID DE OLIVEIRA ALVES","matricula":"","admissao":"2026-04-13","funcoes":[{"funcao":"AJUDANTE","inicio":"2026-04-13"}],"desligamento":"2026-05-04","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: DV","obs":""},"jose-kennedy-de-brito-pinheiro":{"nome":"JOSÉ KENNEDY DE BRITO PINHEIRO","matricula":"","admissao":"2026-02-25","funcoes":[{"funcao":"AJUDANTE","inicio":"2026-02-25"}],"desligamento":"2026-05-04","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: DV","obs":""},"lucas-ribeiro-da-silva-lima":{"nome":"LUCAS RIBEIRO DA SILVA LIMA","matricula":"","admissao":"","funcoes":[{"funcao":"AJUDANTE","inicio":"2025-09-29"}],"desligamento":"2026-10-02","tipoDeslig":"Voluntária","obsDeslig":"Código original na planilha: DV","obs":""}},"mes":{"2025-09":{"maristelo-de-jesus":{"29":{"c":"P"},"30":{"c":"P"}},"otacilio-benedito-da-silva":{"29":{"c":"P"},"30":{"c":"P"}},"marcus-george-c-nascimento":{"29":{"c":"P"},"30":{"c":"P"}},"jose-aguinaldo-s-souza":{"29":{"c":"P"},"30":{"c":"P"}},"joao-eleu-rosa-goncalves":{"29":{"c":"P"},"30":{"c":"P"}},"joao-araujo-costa":{"29":{"c":"P"},"30":{"c":"P"}},"joao-gabriel-o-soares":{"29":{"c":"P"},"30":{"c":"P"}},"abner-fernando-dos-santos":{"29":{"c":"P"},"30":{"c":"P"}},"joao-paulo-de-sousa":{"29":{"c":"P"},"30":{"c":"P"}},"jacson-denio-clementino":{"29":{"c":"P"},"30":{"c":"P"}},"jose-francisco-dos-santos":{"29":{"c":"P"},"30":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"29":{"c":"FE"},"30":{"c":"FE"}}},"2025-10":{"maristelo-de-jesus":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"FA"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"otacilio-benedito-da-silva":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"marcus-george-c-nascimento":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"FE"},"09":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"FE"},"12":{"c":"FE"},"13":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"17":{"c":"FE"},"18":{"c":"FE"},"19":{"c":"FE"},"20":{"c":"FE"},"21":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"27":{"c":"AT"},"28":{"c":"AT"},"29":{"c":"AT"},"30":{"c":"AT"},"31":{"c":"AT"}},"joao-eleu-rosa-goncalves":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-araujo-costa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-gabriel-o-soares":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"AT"},"21":{"c":"AT"},"22":{"c":"AT"},"23":{"c":"AT"},"24":{"c":"AT"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-paulo-de-sousa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jacson-denio-clementino":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"FA"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"FA"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jose-francisco-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"01":{"c":"FE"},"02":{"c":"FE"},"03":{"c":"FE"},"06":{"c":"FE"},"07":{"c":"FE"},"08":{"c":"FE"},"09":{"c":"FE"},"10":{"c":"FE"},"13":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"17":{"c":"FE"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}}},"2025-11":{"maristelo-de-jesus":{"03":{"c":"AT"},"04":{"c":"AT"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"otacilio-benedito-da-silva":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"marcus-george-c-nascimento":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"AT"},"02":{"c":"AT"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"30":{"c":"P"}},"joao-eleu-rosa-goncalves":{"01":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"AT"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"joao-araujo-costa":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"joao-gabriel-o-soares":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"FO"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"abner-fernando-dos-santos":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"AT"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"30":{"c":"P"}},"joao-paulo-de-sousa":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"FA"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"jacson-denio-clementino":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"FA"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"FA"}},"jose-francisco-dos-santos":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}}},"2025-12":{"maristelo-de-jesus":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"FE"},"23":{"c":"FE"},"24":{"c":"FE"},"25":{"c":"FE"},"26":{"c":"FE"},"29":{"c":"FE"},"30":{"c":"FE"},"31":{"c":"FE"}},"otacilio-benedito-da-silva":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"H"},"26":{"c":"P"},"29":{"c":"H"},"30":{"c":"H"},"31":{"c":"H"}},"marcus-george-c-nascimento":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"29":{"c":"FO"},"30":{"c":"FO"},"31":{"c":"FO"}},"joao-eleu-rosa-goncalves":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"FO"},"24":{"c":"FO"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-araujo-costa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"FO"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"FO"}},"joao-gabriel-o-soares":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"FO"},"24":{"c":"FO"},"26":{"c":"P"},"27":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"FO"}},"joao-paulo-de-sousa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jacson-denio-clementino":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"FA"},"04":{"c":"FA"},"05":{"c":"FA"},"08":{"c":"FA"},"09":{"c":"FA"},"10":{"c":"FA"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"FA"},"16":{"c":"FA"},"17":{"c":"FA"},"18":{"c":"P"},"19":{"c":"FA"},"22":{"c":"FA"},"23":{"c":"FA"},"24":{"c":"FA"},"26":{"c":"FA"},"29":{"c":"FA"},"30":{"c":"FA"},"31":{"c":"FA"}},"jose-francisco-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"FA"},"31":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"FO"}}},"2026-01":{"maristelo-de-jesus":{"01":{"c":"FE"},"02":{"c":"FE"},"05":{"c":"FE"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"FA","o":"FALTA - TRANSFORMADA PARA FOLGA DE ANIVERSÁRIO"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"otacilio-benedito-da-silva":{"02":{"c":"H"},"03":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"marcus-george-c-nascimento":{"02":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-aguinaldo-s-souza":{"02":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"luis-fernando-jacinto":{"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-eleu-rosa-goncalves":{"02":{"c":"P"},"05":{"c":"FA"},"06":{"c":"FA"}},"joao-araujo-costa":{"02":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-gabriel-o-soares":{"02":{"c":"P"},"05":{"c":"FE"},"06":{"c":"FE"},"07":{"c":"FE"},"08":{"c":"FE"},"09":{"c":"FE"},"12":{"c":"FE"},"13":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"19":{"c":"FE"},"20":{"c":"FE"},"21":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"FE"},"26":{"c":"FE"},"27":{"c":"FE"},"28":{"c":"FE"},"29":{"c":"FE"},"30":{"c":"FE"}},"abner-fernando-dos-santos":{"02":{"c":"FO"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-francisco-dos-santos":{"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"joao-paulo-de-sousa":{"02":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jacson-denio-clementino":{"02":{"c":"FA"},"05":{"c":"FA"},"06":{"c":"FA"},"07":{"c":"FE"},"08":{"c":"FE"},"09":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"FE"},"12":{"c":"FE"},"13":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"17":{"c":"FE"},"18":{"c":"FE"},"19":{"c":"FE"},"20":{"c":"FE"},"21":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"FE"},"24":{"c":"FE"},"25":{"c":"FE"},"26":{"c":"FE"},"27":{"c":"FE"},"28":{"c":"FE"},"29":{"c":"FE"},"30":{"c":"FE"}},"lucas-ribeiro-da-silva-lima":{"02":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}}},"2026-02":{"maristelo-de-jesus":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"FA","o":"FALTA - INFORMADA AO MEIO DIA"},"16":{"c":"FO"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"FA","o":"FALTA - NÃO INFORMADA"},"26":{"c":"P"},"27":{"c":"P"}},"otacilio-benedito-da-silva":{"02":{"c":"FO","o":"FOLGA ANIVERSÁRIO"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"marcus-george-c-nascimento":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"jose-aguinaldo-s-souza":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"luis-fernando-jacinto":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"FO"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"joao-araujo-costa":{"02":{"c":"FE"},"03":{"c":"FE"},"04":{"c":"FE"},"05":{"c":"FE"},"06":{"c":"FE"},"09":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"FE"},"12":{"c":"FE"},"13":{"c":"FE"},"16":{"c":"FE"},"18":{"c":"FE"},"19":{"c":"FE"},"20":{"c":"FE"},"23":{"c":"FE"},"24":{"c":"FE"},"25":{"c":"FE"},"26":{"c":"FE"},"27":{"c":"FE"}},"joao-gabriel-o-soares":{"02":{"c":"FE"},"03":{"c":"FE"},"04":{"c":"FE"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"LT","o":"LUTO - 2 DIAS CONSECUTIVOS"},"20":{"c":"LT","o":"LUTO - 2 DIAS CONSECUTIVOS"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"FO"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"jose-francisco-dos-santos":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"joao-paulo-de-sousa":{"01":{"c":"P"},"02":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"03":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"04":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"05":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"06":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"07":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"08":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"09":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"10":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"11":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"12":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"13":{"c":"AT","o":"ATESTADO - DEDO QUEBRADO NA OPERAÇÃO DE DOMINGO MATTEL"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"jacson-denio-clementino":{"01":{"c":"AF"},"02":{"c":"AF"},"03":{"c":"AF"},"04":{"c":"AF"},"05":{"c":"AF"},"06":{"c":"AF"},"07":{"c":"AF"},"08":{"c":"AF"},"09":{"c":"AF"},"10":{"c":"AF"},"11":{"c":"AF"},"12":{"c":"AF"},"13":{"c":"AF"},"14":{"c":"AF"},"15":{"c":"AF"},"16":{"c":"AF"},"17":{"c":"AF"},"18":{"c":"AF"},"19":{"c":"AF"},"20":{"c":"AF"},"21":{"c":"AF"},"22":{"c":"AF"},"23":{"c":"AF"},"24":{"c":"AF"},"25":{"c":"AF"},"26":{"c":"AF"},"27":{"c":"AF"},"28":{"c":"AF"}},"jose-kennedy-de-brito-pinheiro":{"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"}}},"2026-03":{"maristelo-de-jesus":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"FA","o":"FALTA - NÃO INFORMADA"},"06":{"c":"FA","o":"FALTA - NÃO INFORMADA"},"09":{"c":"FA","o":"FALTA - NÃO INFORMADA"},"10":{"c":"FA","o":"FALTA - NÃO INFORMADA"}},"joao-gabriel-o-soares":{"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"}},"otacilio-benedito-da-silva":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"marcus-george-c-nascimento":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jose-aguinaldo-s-souza":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"FO","o":"DAY OFF"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"luis-fernando-jacinto":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-araujo-costa":{"02":{"c":"FE"},"03":{"c":"FE"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"guilherme-pereira-de-jesus":{"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"abner-fernando-dos-santos":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jose-francisco-dos-santos":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-paulo-de-sousa":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P","o":"APRESENTOU DECLARAÇÃO DE HORAS DO COLÉGIO."},"17":{"c":"P","o":"PRESENTE - SAIU AS 12H COM DOR NO CUTUVELO POR PICADA DE INSETO."},"18":{"c":"AT"},"19":{"c":"FA"},"20":{"c":"AT"},"23":{"c":"AT"},"24":{"c":"AT","o":"VEIO ATÉ AS 10H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES..."},"25":{"c":"AT","o":"VEIO ATÉ AS 10H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES..."},"26":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"},"27":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"},"28":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"},"29":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"},"30":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"},"31":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"}},"jacson-denio-clementino":{"01":{"c":"AF"}},"jose-kennedy-de-brito-pinheiro":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}}},"2026-04":{"joao-gabriel-o-soares":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"otacilio-benedito-da-silva":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"marcus-george-c-nascimento":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"luis-fernando-jacinto":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-araujo-costa":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"guilherme-pereira-de-jesus":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"FO","o":"DAY OFF"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"emanoel-lucas-silva-de-lima":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"},"28":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"},"29":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"},"30":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"04":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"FA","o":"NÃO TROUXE ATESTADO"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-francisco-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-paulo-de-sousa":{"01":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"AT","o":"NOVAMENTE VEIO ATÉ AS 11H00 - MANDEI IR AO MÉDICO POIS NÃO FEZ NADA, REFERIU ESTAR COM DORES... pegou 7 dias de atestado"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"marcos-david-de-oliveira-alves":{"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"AT","o":"MACHUCOU O DEDINHO - ATESTADO DE DOIS DIAS"},"17":{"c":"AT","o":"MACHUCOU O DEDINHO - ATESTADO DE DOIS DIAS"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"AT","o":"MACHUCOU O DEDINHO - ATESTADO DE DOIS DIAS"},"24":{"c":"AT","o":"MACHUCOU O DEDINHO - ATESTADO DE DOIS DIAS"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-kennedy-de-brito-pinheiro":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"FA"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"FA"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"01":{"c":"P"},"02":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}}},"2026-05":{"joao-gabriel-o-soares":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"AT"},"27":{"c":"AT"},"28":{"c":"AT"},"29":{"c":"P"},"30":{"c":"P"}},"otacilio-benedito-da-silva":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"}},"marcus-george-c-nascimento":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-aguinaldo-s-souza":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"}},"david-edison-silva-de-moraes":{"28":{"c":"P"},"29":{"c":"P"}},"luis-fernando-jacinto":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"}},"joao-araujo-costa":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"}},"guilherme-pereira-de-jesus":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"}},"emanoel-lucas-silva-de-lima":{"04":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"},"05":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"},"06":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"},"07":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"},"08":{"c":"FA","o":"disse qo joão gabriel que não estava bem. Não apresentou atestado"}},"abner-fernando-dos-santos":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"AT"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-francisco-dos-santos":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"17":{"c":"FE"},"18":{"c":"FE"},"19":{"c":"FE"},"20":{"c":"FE"},"21":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"FE"},"24":{"c":"FE"},"25":{"c":"FE"},"26":{"c":"FE"},"27":{"c":"FE"},"28":{"c":"P"},"29":{"c":"P"}},"joao-paulo-de-sousa":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"}}},"2026-06":{"joao-gabriel-o-soares":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"otacilio-benedito-da-silva":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"},"08":{"c":"FE"},"09":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"FE"},"12":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"17":{"c":"FE"},"18":{"c":"FE"},"19":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"FE"},"24":{"c":"FE"},"25":{"c":"FE"},"26":{"c":"FE"},"29":{"c":"FE"},"30":{"c":"FE"}},"marcus-george-c-nascimento":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"david-edison-silva-de-moraes":{"01":{"c":"P"},"02":{"c":"AT","o":"DEDO MACHUCADO"},"03":{"c":"P"},"05":{"c":"P"},"08":{"c":"AT","o":"SUSPEITA DE COVID DA ESPOSA, ELE NÃO VEIO ATÉ SAIR RESULTADO QUE ERA NEGATIVO"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"luis-fernando-jacinto":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-araujo-costa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"guilherme-pereira-de-jesus":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"FA","o":"não trouxe atestado... REFERIU ESTAR MAL DO ESTÔMAGO.\nADVERTIDO POR ESCRITO NA TERÇA 23/06"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-francisco-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-paulo-de-sousa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"01":{"c":"FE"},"02":{"c":"FE"},"03":{"c":"FE"},"04":{"c":"FE"},"05":{"c":"FE"},"06":{"c":"FE"},"07":{"c":"FE"},"08":{"c":"FE"},"09":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"FE"},"12":{"c":"FE"},"13":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"17":{"c":"FE"},"18":{"c":"FE"},"19":{"c":"FE"},"20":{"c":"FE"},"21":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"FE"},"24":{"c":"FE"},"25":{"c":"FE"},"26":{"c":"FE"},"27":{"c":"FE"},"28":{"c":"FE"},"29":{"c":"FE"},"30":{"c":"FE"}}},"2026-07":{"joao-gabriel-o-soares":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"otacilio-benedito-da-silva":{"01":{"c":"FE"},"02":{"c":"FE"},"03":{"c":"FE"},"06":{"c":"FE"},"07":{"c":"FE"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"marcus-george-c-nascimento":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"}},"david-edison-silva-de-moraes":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"luis-fernando-jacinto":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-araujo-costa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"guilherme-pereira-de-jesus":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"thierry-henry-lima-da-luz":{"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"jose-francisco-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"joao-paulo-de-sousa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"},"31":{"c":"P"}}},"2026-08":{"joao-gabriel-o-soares":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"31":{"c":"P"}},"otacilio-benedito-da-silva":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"H"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"}},"marcus-george-c-nascimento":{"03":{"c":"FE"},"04":{"c":"FE"},"05":{"c":"FE"},"06":{"c":"FE"},"07":{"c":"FE"},"08":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"31":{"c":"P"}},"jose-aguinaldo-s-souza":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"31":{"c":"P"}},"jean-gabriel-henicka-tormes":{"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"31":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"}},"david-edison-silva-de-moraes":{"01":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"31":{"c":"P"}},"luis-fernando-jacinto":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"}},"joao-araujo-costa":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"31":{"c":"P"}},"guilherme-pereira-de-jesus":{"01":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"08":{"c":"P"},"10":{"c":"FA","o":"não trouxe atestado... REFERIU ESTAR MAL DO ESTÔMAGO.\nADVERTIDO POR ESCRITO NA TERÇA 23/06"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"31":{"c":"P"}},"abner-fernando-dos-santos":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"31":{"c":"P"}},"thierry-henry-lima-da-luz":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"31":{"c":"P"}},"jose-francisco-dos-santos":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"31":{"c":"P"}},"joao-paulo-de-sousa":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"31":{"c":"P"}},"alan-jordan-de-oliveira-silva":{"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"31":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"03":{"c":"P"},"04":{"c":"P"},"05":{"c":"P"},"06":{"c":"P"},"07":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"12":{"c":"P"},"13":{"c":"P"},"14":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"19":{"c":"P"},"20":{"c":"P"},"21":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"26":{"c":"P"},"27":{"c":"P"},"28":{"c":"P"},"31":{"c":"P"}}},"2026-09":{"joao-gabriel-o-soares":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"marcus-george-c-nascimento":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"FE"},"17":{"c":"FE"},"18":{"c":"FE"},"19":{"c":"FE"},"20":{"c":"FE"},"21":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"FE"},"24":{"c":"FE"},"25":{"c":"FE"},"26":{"c":"FE"},"27":{"c":"FE"},"28":{"c":"FE"},"29":{"c":"FE"},"30":{"c":"FE"}},"jean-gabriel-henicka-tormes":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"david-edison-silva-de-moraes":{"01":{"c":"AT","o":"INFORMOU ESTAR MAL. JOÃO GABRIEL FOI AVISADO"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-araujo-costa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"guilherme-pereira-de-jesus":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"AT","o":"INFORMOU ESTAR MAL E SAIU NO HORÁRIO DO ALMOÇO (JOELHO INCHADO)"},"15":{"c":"AT","o":"(JOELHO INCHADO)"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"thierry-henry-lima-da-luz":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"jose-francisco-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"},"16":{"c":"FE"},"17":{"c":"FE"},"18":{"c":"FE"},"21":{"c":"FE"},"22":{"c":"FE"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"joao-paulo-de-sousa":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"alan-jordan-de-oliveira-silva":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"04":{"c":"P"},"08":{"c":"P"},"09":{"c":"P"},"10":{"c":"P"},"11":{"c":"P"},"14":{"c":"P"},"15":{"c":"P"},"16":{"c":"P"},"17":{"c":"P"},"18":{"c":"P"},"21":{"c":"P"},"22":{"c":"P"},"23":{"c":"P"},"24":{"c":"P"},"25":{"c":"P"},"28":{"c":"P"},"29":{"c":"P"},"30":{"c":"P"}}},"2026-10":{"joao-gabriel-o-soares":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"marcus-george-c-nascimento":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"jose-aguinaldo-s-souza":{"01":{"c":"FE"},"02":{"c":"FE"},"03":{"c":"FE"},"04":{"c":"FE"},"05":{"c":"FE"},"06":{"c":"FE"},"07":{"c":"FE"},"08":{"c":"FE"},"09":{"c":"FE"},"10":{"c":"FE"},"11":{"c":"FE"},"12":{"c":"FE"},"13":{"c":"FE"},"14":{"c":"FE"},"15":{"c":"FE"}},"jean-gabriel-henicka-tormes":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"david-edison-silva-de-moraes":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"}},"joao-araujo-costa":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"guilherme-pereira-de-jesus":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"abner-fernando-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"03":{"c":"P"},"05":{"c":"P"}},"thierry-henry-lima-da-luz":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"jose-francisco-dos-santos":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"joao-paulo-de-sousa":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"alan-jordan-de-oliveira-silva":{"01":{"c":"P"},"02":{"c":"P"},"05":{"c":"P"}},"lucas-ribeiro-da-silva-lima":{"01":{"c":"P"}}}},"funcoes":["LÍDER","ANALISTA","CONFERENTE","AJUDANTE"],"feriados":{"2025-11-20":{"nome":"Consciência Negra"},"2025-12-25":{"nome":"Natal"},"2026-01-01":{"nome":"Confraternização Universal"},"2026-02-17":{"nome":"Carnaval"},"2026-04-03":{"nome":"Sexta-feira Santa"},"2026-04-21":{"nome":"Tiradentes"},"2026-05-01":{"nome":"Dia do Trabalho"},"2026-06-04":{"nome":"Corpus Christi"},"2026-09-07":{"nome":"Independência"},"2026-10-12":{"nome":"Nossa Senhora Aparecida"},"2026-11-02":{"nome":"Finados"},"2026-11-20":{"nome":"Consciência Negra"},"2026-12-25":{"nome":"Natal"}}}</script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+(()=>{
+const CODES=[
+ {c:'P',n:'Presente'},{c:'FA',n:'Falta'},{c:'AT',n:'Atestado'},{c:'FE',n:'Férias'},{c:'FO',n:'Folga'},
+ {c:'H',n:'Home office'},{c:'LT',n:'Luto'},{c:'AP',n:'Aviso prévio'},{c:'AF',n:'Afastamento'}];
+const CN=Object.fromEntries(CODES.map(x=>[x.c,x.n]));
+const WORK=['P','H','AP','FA','AT','LT'], ABS=['FA','AT','LT'];
+const TIPOS=['Voluntária','Pela empresa','Justa causa','Término de contrato','Acordo'];
+const WD=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'], WDL=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const S={colab:{},mes:{},feriados:{},funcoes:['LÍDER','ANALISTA','CONFERENTE','AJUDANTE'],loaded:{},tab:'grade',user:null,
+  gMonth:null,sel:null,brush:'',gFilter:'todos',iMode:'mes',iMonth:null,iDe:null,iAte:null,iFn:'',eFilter:'ativos',eSearch:''};
+const $=s=>document.querySelector(s), el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c||1)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date());
+const br=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'';
+const ymOf=s=>s.slice(0,7);
+const ymAdd=(ym,n)=>{const d=pd(ym+'-01');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
+const ymLast=ym=>{const d=pd(ym+'-01');d.setMonth(d.getMonth()+1);d.setDate(0);return iso(d)};
+const ymLabel=ym=>MES[+ym.slice(5,7)-1]+'/'+ym.slice(2,4);
+const days=(a,b)=>{const r=[];for(let d=a;d<=b;d=add(d,1))r.push(d);return r};
+const wd=s=>pd(s).getDay();
+const isWE=d=>{const w=wd(d);return w===0||w===6};
+const hol=d=>S.feriados[d];
+const isUtil=d=>!isWE(d)&&!hol(d);
+const prevUtil=d=>{let x=add(d,-1);for(let i=0;i<20&&!isUtil(x);i++)x=add(x,-1);return x};
+const arr=v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.values(v):[];
+const inicio=c=>c.admissao||(arr(c.funcoes)[0]||{}).inicio||'0000-00-00';
+const ativo=(c,d)=>inicio(c)<=d&&(!c.desligamento||d<c.desligamento);
+const inativoEm=(c,ref)=>!!c.desligamento&&c.desligamento<=ref;
+const fnsSorted=c=>arr(c.funcoes).slice().sort((a,b)=>a.inicio<b.inicio?-1:1);
+const fnEm=(c,d)=>{const f=fnsSorted(c);let r=f[0]?f[0].funcao:'SEM FUNÇÃO';for(const x of f)if(x.inicio<=d)r=x.funcao;return r};
+const fnAtual=c=>fnEm(c,c.desligamento?add(c.desligamento,-1):today());
+const reg=(pid,d)=>{const m=S.mes[ymOf(d)];const e=m&&m[pid]&&m[pid][d.slice(8,10)];return e&&e.c?e:null};
+const fnOrder=f=>{const i=S.funcoes.indexOf(f);return i<0?99:i};
+const people=()=>Object.entries(S.colab).map(([id,c])=>({id,...c,funcoes:arr(c.funcoes)}));
+const byName=(a,b)=>a.nome.localeCompare(b.nome,'pt');
+const codeChip=c=>el('span',{class:'code k-'+c,title:CN[c]||c},c);
+const fnColor=f=>`var(--f${(fnOrder(f)%6)+1})`;
+const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1})+'%';
+const sum=(o,ks)=>ks.reduce((s,k)=>s+(o[k]||0),0);
+const absRate=c=>{const den=sum(c,WORK);return den?sum(c,ABS)/den:null};
+function toast(t){const x=el('div',{class:'toast',role:'status'},t);document.body.append(x);setTimeout(()=>x.remove(),2800)}
+function legend(box){box.replaceChildren(...CODES.map(x=>el('span',{},codeChip(x.c),x.n)))}
+function kpi(l,v,d,hl){return el('div',{class:'kpi'+(hl?' hl':'')},el('div',{class:'l'},l),el('div',{class:'v'},String(v)),el('div',{class:'d'},d||' '))}
+function nameCell(p,ref,extra){return el('span',{class:inativoEm(p,ref)?'inativo':''},p.nome)}
+function download(name,text,type){const b=new Blob([text],{type:type||'text/plain'});const a=el('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ================= Armazenamento (Firebase ou demonstração) ================= */
+const DEMO=!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey==='COLE_AQUI'||!window.firebase;
+const Store=(()=>{
+  if(!DEMO){
+    firebase.initializeApp(FIREBASE_CONFIG);const db=firebase.database();
+    return{listen:(p,cb)=>db.ref(RAIZ+'/'+p).on('value',s=>cb(s.val()),e=>{console.warn(e);toast('Sem acesso ao Firebase. Verifique as regras do banco.')}),
+      update:u=>{const o={};for(const[k,v]of Object.entries(u))o[RAIZ+'/'+k]=v;return db.ref().update(o)},
+      get:p=>db.ref(RAIZ+'/'+p).once('value').then(s=>s.val())};
+  }
+  let data={};try{data=JSON.parse(localStorage.getItem('freq-demo')||'{}')}catch(e){}
+  const L=[];
+  const getP=p=>p.split('/').reduce((o,k)=>o==null?undefined:o[k],data);
+  return{listen:(p,cb)=>{L.push({p,cb});setTimeout(()=>cb(getP(p)??null),0)},
+    update:u=>{for(const[k,v]of Object.entries(u)){const ks=k.split('/');let o=data;for(let i=0;i<ks.length-1;i++){o=o[ks[i]]=(o[ks[i]]&&typeof o[ks[i]]==='object')?o[ks[i]]:{}}
+        if(v==null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=JSON.parse(JSON.stringify(v))}
+      try{localStorage.setItem('freq-demo',JSON.stringify(data))}catch(e){}
+      for(const l of L)if(Object.keys(u).some(k=>k.startsWith(l.p)||l.p.startsWith(k)))l.cb(getP(l.p)??null);
+      return Promise.resolve()},
+    get:p=>Promise.resolve(getP(p)??null)};
+})();
+const stamp=()=>({u:S.user?S.user.nome:'',t:Date.now()});
+function saveCells(list){ // [{pid,d,c,o}]
+  const u={};for(const x of list){u[`mes/${ymOf(x.d)}/${x.pid}/${x.d.slice(8,10)}`]=x.c?{c:x.c,o:x.o||'',...stamp()}:null}
+  return Store.update(u).catch(e=>{console.warn(e);toast('Não foi possível salvar. Verifique a conexão.');throw e});
+}
+
+/* ================= GRADE MENSAL (lançamentos) ================= */
+function gRef(ym){const e=ymLast(ym),t=today();return e<t?e:(ym+'-01'>t?ym+'-01':t)}
+function gPeople(ym){const a=ym+'-01',b=ymLast(ym),ref=gRef(ym);
+  return people().filter(p=>{
+    if(inicio(p)>b)return false;
+    const inat=inativoEm(p,ref), viveuMes=!p.desligamento||p.desligamento>a;
+    if(S.gFilter==='ativos')return !inat&&viveuMes;
+    if(S.gFilter==='inativos')return inat;
+    return viveuMes;
+  }).map(p=>{const last=p.desligamento&&p.desligamento<=b?add(p.desligamento,-1):b;return{...p,gf:fnEm(p,last<a?a:last)}})
+   .sort((x,y)=>fnOrder(x.gf)-fnOrder(y.gf)||byName(x,y))}
+function renderDias(ym){
+  const ds=days(ym+'-01',ymLast(ym)), t=today();
+  const sx=ds.filter(d=>!isWE(d)).length, fer=ds.filter(d=>!isWE(d)&&hol(d)).length, du=sx-fer;
+  const duAte=ds.filter(d=>d<=t&&isUtil(d)).length, ferAll=ds.filter(hol);
+  $('#g-dias').replaceChildren(
+    el('div',{class:'dchip main'},el('b',{},String(du)),el('span',{},'dias úteis em '+MESL[+ym.slice(5,7)-1])),
+    el('div',{class:'dchip'},el('b',{},String(sx)),el('span',{},'dias de seg a sex')),
+    el('div',{class:'dchip'},el('b',{},String(fer)),el('span',{},fer===1?'feriado em dia útil':'feriados em dia útil')),
+    el('div',{class:'dchip'},el('b',{},String(ds.length-sx)),el('span',{},'sábados e domingos')),
+    ym<=ymOf(t)?el('div',{class:'dchip'},el('b',{},String(duAte)),el('span',{},ym===ymOf(t)?'dias úteis até hoje':'dias úteis trabalhados')):'',
+    ferAll.length?el('div',{class:'dchip'},el('span',{},'Feriados: '+ferAll.map(d=>br(d).slice(0,5)+' '+(hol(d).nome||'')).join(' · '))):'');
+}
+function renderLanc(){
+  const d=S.sel, list=gPeople(S.gMonth).filter(p=>ativo(p,d));
+  let done=0;const cnt={};for(const p of list){const r=reg(p.id,d);if(r){done++;cnt[r.c]=(cnt[r.c]||0)+1}}
+  const h=hol(d), pu=prevUtil(d);
+  const brushBtns=[el('span',{class:'lbl'},'Pincel:'),
+    el('button',{type:'button','aria-pressed':String(!S.brush),title:'Sem pincel: o clique abre o detalhe',onclick:()=>{S.brush='';renderLanc()}},'—'),
+    ...CODES.map(x=>el('button',{type:'button',class:'k-'+x.c,'aria-pressed':String(S.brush===x.c),title:x.n,onclick:()=>{S.brush=S.brush===x.c?'':x.c;renderLanc()}},x.c)),
+    el('button',{type:'button','aria-pressed':String(S.brush==='X'),title:'Apagar lançamento',onclick:()=>{S.brush=S.brush==='X'?'':'X';renderLanc()}},'⌫')];
+  $('#g-lanc').replaceChildren(
+    el('div',{class:'row'},
+      el('button',{class:'btn sm',type:'button','aria-label':'Dia anterior',onclick:()=>selDay(add(d,-1))},'◀'),
+      el('div',{class:'dia'},br(d),el('small',{},WDL[wd(d)]+(h?' · FERIADO'+(h.nome?': '+h.nome:''):isWE(d)?' · fim de semana':' · dia útil'))),
+      el('button',{class:'btn sm',type:'button','aria-label':'Próximo dia',onclick:()=>selDay(add(d,1))},'▶'),
+      el('button',{class:'btn sm ghost',type:'button',onclick:()=>selDay(today())},'Hoje'),
+      el('div',{class:'grow',style:'flex:1'}),
+      el('span',{class:'sub'},`${done} de ${list.length} lançados`+(list.length-done?` · ${list.length-done} pendentes`:' · completo'))),
+    el('div',{class:'row'},
+      el('button',{class:'btn',type:'button',onclick:copyPrev,title:'Copia os lançamentos de '+br(pu)+' para quem ainda não tem lançamento neste dia'},'Copiar dia anterior ('+br(pu).slice(0,5)+')'),
+      el('button',{class:'btn',type:'button',onclick:fillP},'Marcar pendentes como P'),
+      el('button',{class:'btn hol'+(h?' on':''),type:'button',onclick:toggleHol},h?'Remover feriado':'Marcar como FERIADO'),
+      el('button',{class:'btn ghost danger',type:'button',onclick:clearDay},'Limpar dia')),
+    el('div',{class:'pincel'},brushBtns));
+}
+function renderGrade(){
+  const ym=S.gMonth;$('#g-month').value=ym;
+  if(!S.sel||ymOf(S.sel)!==ym)S.sel=ymOf(today())===ym?today():ym+'-01';
+  [...$('#g-filter').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.gFilter));
+  renderDias(ym);renderLanc();
+  const ds=days(ym+'-01',ymLast(ym)), list=gPeople(ym), ref=gRef(ym), t=$('#g-table'), td0=today();
+  const tot=['P','FA','AT','FE'];
+  const head=el('tr',{},el('th',{class:'nmc'},'Colaborador'),
+    ds.map(d=>el('th',{class:[isWE(d)?'we':'',hol(d)?'hol':'',d===S.sel?'sel':''].join(' '),title:(hol(d)?'Feriado: '+(hol(d).nome||''):WDL[wd(d)])+' — clique para selecionar',onclick:()=>selDay(d)},
+      el('div',{},d.slice(8)),el('div',{class:'ft'},hol(d)?'FER':WD[wd(d)].slice(0,1)))),
+    el('th',{class:'totc',title:'Dias úteis em que a pessoa estava ativa'},'DU'),tot.map(c=>el('th',{class:'totc'},c)));
+  const body=el('tbody');let cur=null;
+  if(!list.length)body.append(el('tr',{},el('td',{colspan:ds.length+6,class:'empty'},S.gFilter==='inativos'?'Nenhum colaborador inativo.':'Ninguém ativo neste mês.')));
+  for(const p of list){
+    if(p.gf!==cur){cur=p.gf;body.append(el('tr',{class:'fh'},el('td',{},p.gf),el('td',{colspan:ds.length+5},'')))}
+    const prom=p.funcoes.slice(1).find(x=>ymOf(x.inicio)===ym);
+    const inat=inativoEm(p,ref);
+    const cnt={};let du=0;
+    const tr=el('tr',{},el('td',{class:'nmc'+(inat?' inativo':''),title:p.nome+(inat?' — inativo desde '+br(p.desligamento):'')+' · '+p.gf},p.nome,
+      prom?el('span',{class:'tag',title:'Promovido em '+br(prom.inicio)},'↑ '+br(prom.inicio).slice(0,5)):'',
+      p.desligamento&&ymOf(p.desligamento)===ym?el('span',{class:'tag'},'saída '+br(p.desligamento).slice(0,5)):''));
+    for(const d of ds){
+      const on=ativo(p,d), r=reg(p.id,d);
+      if(on&&isUtil(d))du++;
+      if(r)cnt[r.c]=(cnt[r.c]||0)+1;
+      const pend=on&&!r&&isUtil(d)&&d<=td0;
+      const cls='cell'+(on?'':' na')+(isWE(d)?' we':'')+(hol(d)?' hol':'')+(d===S.sel?' sel':'')+(r&&r.o?' obs':'')+(pend?' pend':'');
+      const tdc=el('td',{class:cls,title:(r?CN[r.c]+(r.o?' — '+r.o:'')+(r.u?' · lançado por '+r.u:''):'')+(on?'':(d<inicio(p)?'Antes da admissão':'Desligado'))});
+      if(r)tdc.append(codeChip(r.c));
+      if(on||r)tdc.addEventListener('click',ev=>cellClick(p,d,ev.currentTarget));
+      tr.append(tdc)}
+    tr.append(el('td',{class:'tot'},String(du)));
+    tot.forEach(c=>tr.append(el('td',{class:'tot'},String(cnt[c]||0))));
+    body.append(tr)}
+  const wrap=$('#g-wrap'),sl=wrap.scrollLeft,st=wrap.scrollTop;
+  t.replaceChildren(el('thead',{},head),body);
+  wrap.scrollLeft=sl;wrap.scrollTop=st;
+}
+function selDay(d){const ym=ymOf(d);S.sel=d;if(ym!==S.gMonth){S.gMonth=ym}renderGrade();scrollToSel()}
+function scrollToSel(){const th=$('#g-table thead th.sel');const w=$('#g-wrap');if(th&&w){const x=th.offsetLeft-260;if(x<w.scrollLeft||th.offsetLeft+40>w.scrollLeft+w.clientWidth)w.scrollLeft=Math.max(0,x)}}
+function cellClick(p,d,anchor){
+  if(S.sel!==d){S.sel=d}
+  if(S.brush){
+    const r=reg(p.id,d);
+    const c=S.brush==='X'?'':(r&&r.c===S.brush?'':S.brush);
+    saveCells([{pid:p.id,d,c,o:c?(r&&r.o)||'':''}]).then(()=>renderGrade(),()=>{});
+    return}
+  renderGrade();
+  cellEdit(p,d,anchor.getBoundingClientRect());
+}
+function cellEdit(p,d,rc){
+  const ov=$('#overlay'), r=reg(p.id,d)||{c:'',o:''}; let sel=r.c;
+  const close=()=>ov.replaceChildren();
+  const btns=el('div',{class:'codes'},CODES.map(x=>el('button',{type:'button','aria-pressed':String(sel===x.c),class:sel===x.c?'k-'+x.c:'',title:x.n,onclick:()=>{sel=sel===x.c?'':x.c;[...btns.children].forEach(b=>{const on=b.textContent===sel;b.setAttribute('aria-pressed',on);b.className=on?'k-'+b.textContent:''})}},x.c)));
+  const obs=el('textarea',{id:'pop-obs',rows:3,placeholder:'Observação (motivo, horário, aviso…)'});obs.value=r.o||'';
+  const top=Math.min(rc.bottom+6,innerHeight-300), left=Math.max(16,Math.min(rc.left-150,innerWidth-366));
+  ov.replaceChildren(el('div',{class:'scrim',style:'background:transparent',onclick:close}),
+    el('div',{class:'pop',style:`top:${Math.max(16,top)}px;left:${left}px`},
+      el('div',{style:'font-weight:600'},p.nome),el('div',{class:'sub',style:'margin-bottom:10px'},WDL[wd(d)]+', '+br(d)+' · '+fnEm(p,d)+(hol(d)?' · FERIADO':'')),
+      btns,el('div',{style:'height:10px'}),obs,
+      r.u?el('div',{class:'sub',style:'margin-top:6px;font-size:12px'},'Último lançamento: '+r.u+(r.t?' em '+new Date(r.t).toLocaleString('pt-BR'):'')):'',
+      el('div',{class:'bar',style:'margin:10px 0 0;justify-content:flex-end'},
+        r.c?el('button',{class:'btn ghost danger',onclick:()=>saveCells([{pid:p.id,d,c:''}]).then(close,()=>{})},'Apagar'):'',
+        el('button',{class:'btn ghost',onclick:close},'Cancelar'),
+        el('button',{class:'btn pri',onclick:()=>saveCells([{pid:p.id,d,c:sel,o:obs.value.trim()}]).then(()=>{close();toast('Salvo')},()=>{})},'Salvar'))));
+  setTimeout(()=>btns.firstChild&&btns.firstChild.focus(),0);
+}
+function activeOn(d){return people().filter(p=>ativo(p,d))}
+function copyPrev(){
+  const d=S.sel, pu=prevUtil(d), list=[];
+  for(const p of activeOn(d)){if(reg(p.id,d))continue;const r=reg(p.id,pu);if(r)list.push({pid:p.id,d,c:r.c,o:''})}
+  if(!list.length){toast('Nada a copiar: todos já têm lançamento ou '+br(pu)+' está vazio');return}
+  saveCells(list).then(()=>toast(list.length+' lançamentos copiados de '+br(pu)),()=>{});
+}
+function fillP(){
+  const d=S.sel, list=activeOn(d).filter(p=>!reg(p.id,d)).map(p=>({pid:p.id,d,c:'P'}));
+  if(!list.length){toast('Nenhum pendente neste dia');return}
+  saveCells(list).then(()=>toast(list.length+' marcados como presentes'),()=>{});
+}
+function clearDay(){
+  const d=S.sel, list=people().filter(p=>reg(p.id,d)).map(p=>({pid:p.id,d,c:''}));
+  if(!list.length){toast('Este dia não tem lançamentos');return}
+  confirmBox(`Apagar os ${list.length} lançamentos de ${br(d)}?`,'Apagar lançamentos',()=>saveCells(list).then(()=>toast('Dia limpo'),()=>{}));
+}
+function toggleHol(){
+  const d=S.sel;
+  if(hol(d)){Store.update({['feriados/'+d]:null}).then(()=>toast('Feriado removido'));return}
+  const ov=$('#overlay'),close=()=>ov.replaceChildren();
+  const inp=el('input',{type:'text',id:'hol-nome',placeholder:'Ex.: Nossa Senhora Aparecida'});
+  ov.replaceChildren(el('div',{class:'scrim',onclick:close}),el('div',{class:'pop',style:'left:50%;top:25%;transform:translateX(-50%)'},
+    el('div',{style:'font-weight:600;margin-bottom:8px'},'Marcar '+br(d)+' como feriado'),
+    el('div',{class:'fld'},el('label',{for:'hol-nome'},'Nome do feriado'),inp),
+    el('p',{class:'note'},'O dia deixa de contar como dia útil. Quem trabalhar no feriado ainda pode receber lançamento normalmente.'),
+    el('div',{class:'bar',style:'margin:0;justify-content:flex-end'},el('button',{class:'btn ghost',onclick:close},'Cancelar'),
+      el('button',{class:'btn pri',onclick:()=>Store.update({['feriados/'+d]:{nome:inp.value.trim()||'Feriado',...stamp()}}).then(()=>{close();toast('Feriado cadastrado')})},'Marcar feriado'))));
+  setTimeout(()=>inp.focus(),0);
+}
+function confirmBox(msg,label,fn){const ov=$('#overlay'),close=()=>ov.replaceChildren();
+  ov.replaceChildren(el('div',{class:'scrim',onclick:close}),el('div',{class:'pop',style:'left:50%;top:30%;transform:translateX(-50%)'},
+    el('p',{style:'margin-top:0'},msg),el('div',{class:'bar',style:'margin:0;justify-content:flex-end'},el('button',{class:'btn ghost',onclick:close},'Cancelar'),el('button',{class:'btn danger',onclick:()=>{close();fn()}},label))))}
+function gCSV(){
+  const ym=S.gMonth, ds=days(ym+'-01',ymLast(ym)), list=gPeople(ym), ref=gRef(ym);
+  const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const lines=[['Colaborador','Função','Situação',...ds.map(d=>br(d)+(hol(d)?' FERIADO':'')),'Dias úteis'].map(q).join(';')];
+  for(const p of list)lines.push([p.nome,p.gf,inativoEm(p,ref)?'Inativo':'Ativo',...ds.map(d=>{const r=reg(p.id,d);return r?r.c+(r.o?' ('+r.o+')':''):''}),ds.filter(d=>ativo(p,d)&&isUtil(d)).length].map(q).join(';'));
+  download('frequencia-'+ym+'.csv','﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');
+}
+
+/* ================= INDICADORES ================= */
+function calc(a,b,fnFilter){
+  const t=today(), hb=b>t&&a<=t?t:b;
+  const F={}, P={}, ev=[];
+  const fget=f=>F[f]||(F[f]={hcIni:0,hcFim:0,hcSum:0,adm:0,dem:0,proIn:0,proOut:0,c:{}});
+  const hd=days(a,hb), all=days(a,b);
+  for(const p of people()){
+    for(const d of hd){if(ativo(p,d)){const f=fnEm(p,d);if(fnFilter&&f!==fnFilter)continue;fget(f).hcSum++}}
+    if(ativo(p,a)){const f=fnEm(p,a);if(!fnFilter||f===fnFilter)fget(f).hcIni++}
+    if(ativo(p,hb)){const f=fnEm(p,hb);if(!fnFilter||f===fnFilter)fget(f).hcFim++}
+    if(p.admissao&&p.admissao>=a&&p.admissao<=b){const f=fnEm(p,p.admissao);if(!fnFilter||f===fnFilter){fget(f).adm++;ev.push({d:p.admissao,p,t:'adm',x:f})}}
+    if(p.desligamento&&p.desligamento>=a&&p.desligamento<=b){const f=fnEm(p,add(p.desligamento,-1));if(!fnFilter||f===fnFilter){fget(f).dem++;ev.push({d:p.desligamento,p,t:'dem',x:(p.tipoDeslig||'Desligamento')+' · '+f})}}
+    const fs=fnsSorted(p);
+    for(let i=1;i<fs.length;i++){const x=fs[i];if(x.inicio>=a&&x.inicio<=b){const from=fs[i-1].funcao,to=x.funcao;
+      if(!fnFilter||to===fnFilter)fget(to).proIn++;if(!fnFilter||from===fnFilter)fget(from).proOut++;
+      if(!fnFilter||to===fnFilter||from===fnFilter)ev.push({d:x.inicio,p,t:'pro',x:from+' → '+to})}}
+    const pc={};let any=false,du=0;
+    for(const d of all){
+      if(ativo(p,d)&&isUtil(d)&&(!fnFilter||fnEm(p,d)===fnFilter))du++;
+      const r=reg(p.id,d);if(!r)continue;const f=fnEm(p,d);if(fnFilter&&f!==fnFilter)continue;
+      any=true;pc[r.c]=(pc[r.c]||0)+1;const fc=fget(f).c;fc[r.c]=(fc[r.c]||0)+1}
+    if(any||du)P[p.id]={p,c:pc,du,f:fnEm(p,p.desligamento&&p.desligamento<=hb?add(p.desligamento,-1):hb)};
+  }
+  const n=hd.length||1;for(const f of Object.values(F))f.hcMed=f.hcSum/n;
+  ev.sort((x,y)=>x.d<y.d?-1:1);
+  return{F,P,ev,n,hb,du:all.filter(isUtil).length,fer:all.filter(d=>!isWE(d)&&hol(d)).length};
+}
+function iRange(){if(S.iMode==='mes')return[S.iMonth+'-01',ymLast(S.iMonth)];let a=S.iDe,b=S.iAte;if(a>b)[a,b]=[b,a];return[a,b]}
+function renderInd(){
+  $('#i-month').value=S.iMonth;$('#i-de').value=S.iDe;$('#i-ate').value=S.iAte;
+  $('#i-mes').hidden=S.iMode!=='mes';$('#i-per').hidden=S.iMode==='mes';
+  [...$('#i-mode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.iMode));
+  const fsel=$('#i-fn');fsel.replaceChildren(el('option',{value:''},'Todas as funções'),...S.funcoes.map(f=>el('option',{value:f},f)));fsel.value=S.iFn;
+  const[a,b]=iRange();const R=calc(a,b,S.iFn);
+  const fl=Object.keys(R.F).sort((x,y)=>fnOrder(x)-fnOrder(y));
+  const T={hcIni:0,hcFim:0,hcMed:0,adm:0,dem:0,proIn:0,proOut:0,c:{}};
+  for(const f of fl){const x=R.F[f];for(const k of['hcIni','hcFim','hcMed','adm','dem','proIn','proOut'])T[k]+=x[k];for(const[k,v]of Object.entries(x.c))T.c[k]=(T.c[k]||0)+v}
+  const ar=absRate(T.c), turn=T.hcMed?((T.adm+T.dem)/2)/T.hcMed:null;
+  const feP=Object.values(R.P).filter(x=>x.c.FE).length, faP=Object.values(R.P).filter(x=>x.c.FA).length;
+  $('#i-kpis').replaceChildren(
+    kpi('Dias úteis',R.du,R.fer?R.fer+(R.fer>1?' feriados descontados':' feriado descontado'):'seg a sex, sem feriados'),
+    kpi('Quadro no fim',T.hcFim,'início: '+T.hcIni+(R.hb!==b?' · até hoje':'')),
+    kpi('Quadro médio',T.hcMed.toLocaleString('pt-BR',{maximumFractionDigits:1}),R.n+' dias corridos'),
+    kpi('Admissões',T.adm,''),kpi('Desligamentos',T.dem,R.ev.filter(e=>e.t==='dem').map(e=>(e.p.tipoDeslig||'').toLowerCase()).filter(Boolean).join(', ')),
+    kpi('Promoções',R.ev.filter(e=>e.t==='pro').length,''),kpi('Turnover',turn==null?'–':pct(turn),''),
+    kpi('Absenteísmo',ar==null?'–':pct(ar),'faltas+atestados+luto',ar!=null&&ar>0.03),
+    kpi('Faltas',T.c.FA||0,faP+(faP===1?' pessoa':' pessoas')),kpi('Atestados',T.c.AT||0,'dias'),
+    kpi('Férias',feP,(T.c.FE||0)+' dias no período'));
+  const cols=[['Função'],['Início','n'],['Fim','n'],['Médio','n'],['Admit.','n'],['Deslig.','n'],['Promov. +','n'],['Promov. −','n'],['Faltas','n'],['Atest.','n'],['Férias','n'],['Folgas','n'],['Absent.','n']];
+  const row=(nm,x,cls)=>el('tr',{class:cls||''},el('td',{},cls?nm:el('span',{style:`display:inline-block;width:10px;height:10px;border-radius:2px;background:${fnColor(nm)};margin-right:8px`}),cls?'':nm),
+    [x.hcIni,x.hcFim,x.hcMed.toLocaleString('pt-BR',{maximumFractionDigits:1}),x.adm,x.dem,x.proIn,x.proOut,x.c.FA||0,x.c.AT||0,x.c.FE||0,x.c.FO||0,(r=>r==null?'–':pct(r))(absRate(x.c))].map(v=>el('td',{class:'n'},String(v))));
+  $('#i-fn-table').replaceChildren(el('thead',{},el('tr',{},cols.map(([c,n])=>el('th',{class:n||''},c)))),
+    el('tbody',{},fl.length?fl.map(f=>row(f,R.F[f])):el('tr',{},el('td',{colspan:13,class:'sub'},'Sem dados no período.')),fl.length>1?row('Total',T,'total'):''));
+  $('#i-mov').replaceChildren(el('thead',{},el('tr',{},el('th',{},'Data'),el('th',{},'Tipo'),el('th',{},'Colaborador'),el('th',{},'Detalhe'))),
+    el('tbody',{},R.ev.length?R.ev.map(e=>el('tr',{class:'click',onclick:()=>openPerson(e.p.id)},el('td',{},br(e.d)),el('td',{},el('span',{class:'pill ev-'+e.t},{adm:'Admissão',dem:'Desligamento',pro:'Promoção'}[e.t])),el('td',{},nameCell(e.p,today())),el('td',{class:'sub'},e.x))):el('tr',{},el('td',{colspan:4,class:'sub'},'Nenhuma admissão, desligamento ou promoção no período.'))));
+  const pl=Object.values(R.P).sort((x,y)=>(absRate(y.c)||0)-(absRate(x.c)||0)||sum(y.c,ABS)-sum(x.c,ABS)||byName(x.p,y.p));
+  const pc=['P','FA','AT','FE','FO','H','LT','AF'];
+  $('#i-people').replaceChildren(el('thead',{},el('tr',{},el('th',{},'Colaborador'),el('th',{},'Função'),el('th',{class:'n'},'Dias úteis'),pc.map(c=>el('th',{class:'n'},c)),el('th',{class:'n'},'Absent.'),el('th',{},'Situação'))),
+    el('tbody',{},pl.map(x=>{const r=absRate(x.c);return el('tr',{class:'click',onclick:()=>openPerson(x.p.id)},el('td',{},nameCell(x.p,today())),el('td',{class:'sub'},x.f),
+      el('td',{class:'n'},String(x.du)),
+      pc.map(c=>el('td',{class:'n'+(c==='FA'&&x.c.FA?' bad':c==='AT'&&x.c.AT?' warn':'')},String(x.c[c]||''))),
+      el('td',{class:'n'+(r>0.05?' bad':r>0.02?' warn':'')},r==null?'–':pct(r)),
+      el('td',{},x.p.desligamento&&x.p.desligamento<=today()?el('span',{class:'pill off'},'Inativo '+br(x.p.desligamento)):x.p.admissao>=a&&x.p.admissao<=b?el('span',{class:'pill ev-adm'},'Admitido '+br(x.p.admissao)):el('span',{class:'pill on'},'Ativo')))})));
+  renderChart();
+}
+function renderChart(){
+  const t=today();let first=null;
+  for(const p of people()){const i=inicio(p);if(i>'2000'&&(!first||i<first))first=i}
+  for(const k of Object.keys(S.mes))if(!first||k+'-01'<first)first=k+'-01';
+  if(!first){$('#i-chart').replaceChildren();$('#i-chart2').replaceChildren();return}
+  let ym=ymOf(first);const end=ymOf(t);const ms=[];
+  while(ym<=end){ms.push(ym);ym=ymAdd(ym,1)}
+  const show=ms.slice(-18);
+  const rows=show.map(m=>{const R=calc(m+'-01',ymLast(m),S.iFn);const c={};let hc=0;const byF={};
+    for(const[f,x]of Object.entries(R.F)){byF[f]=x.hcMed;hc+=x.hcMed;for(const[k,v]of Object.entries(x.c))c[k]=(c[k]||0)+v}
+    return{m,byF,hc,ar:absRate(c)}});
+  const W=Math.max(360,show.length*40),H=170,pl=34,pb=22,pt=10,ih=H-pt-pb,bw=(W-pl-6)/show.length;
+  const maxHc=Math.max(1,...rows.map(r=>r.hc)), step=maxHc>20?10:5, top=Math.ceil(maxHc/step)*step, y=v=>pt+ih-(v/top)*ih;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Quadro médio por mês">`;
+  for(let v=0;v<=top;v+=step)s+=`<line x1="${pl}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const fl=S.funcoes.filter(f=>rows.some(r=>r.byF[f]));
+  rows.forEach((r,i)=>{let acc=0;const x=pl+i*bw+bw*.18,w=bw*.64;
+    for(const f of fl){const v=r.byF[f]||0;if(!v)continue;s+=`<rect x="${x}" y="${y(acc+v)}" width="${w}" height="${y(acc)-y(acc+v)}" fill="${fnColor(f)}"><title>${esc(ymLabel(r.m))} · ${esc(f)}: ${v.toFixed(1)}</title></rect>`;acc+=v}
+    s+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${ymLabel(r.m)}</text>`});
+  s+='</svg>';
+  const leg=fl.map(f=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${fnColor(f)}"></i>${esc(f)}</span>`).join('');
+  $('#i-chart').innerHTML=`<div class="sub" style="margin-bottom:4px">Quadro médio por mês, por função</div><div class="twrap">${s}</div><div class="legend" style="margin:6px 0 16px">${leg}</div>`;
+  const maxA=Math.max(0.04,...rows.map(r=>r.ar||0)), topA=Math.ceil(maxA*100/4)*4/100, ya=v=>pt+ih-(v/topA)*ih;
+  let s2=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Absenteísmo por mês">`;
+  for(let k=0;k<=4;k++){const v=topA*k/4;s2+=`<line x1="${pl}" x2="${W-6}" y1="${ya(v)}" y2="${ya(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${ya(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`}
+  rows.forEach((r,i)=>{const x=pl+i*bw+bw*.18,w=bw*.64,v=r.ar||0,cur=S.iMode==='mes'&&r.m===S.iMonth;
+    s2+=`<rect x="${x}" y="${ya(v)}" width="${w}" height="${ya(0)-ya(v)}" fill="${cur?'var(--accent)':'var(--f4)'}"><title>${ymLabel(r.m)}: ${r.ar==null?'sem dados':pct(r.ar)}</title></rect><text x="${x+w/2}" y="${H-6}" text-anchor="middle">${ymLabel(r.m)}</text>`});
+  s2+='</svg>';
+  $('#i-chart2').innerHTML=`<div class="sub" style="margin-bottom:4px">Absenteísmo por mês${S.iMode==='mes'?' (mês selecionado em laranja)':''}</div><div class="twrap">${s2}</div>`;
+}
+
+/* ================= EQUIPE ================= */
+function tempo(a,b){if(!a)return'';const d1=pd(a),d2=pd(b);let m=(d2.getFullYear()-d1.getFullYear())*12+d2.getMonth()-d1.getMonth();if(d2.getDate()<d1.getDate())m--;if(m<1)return Math.max(0,Math.round((d2-d1)/864e5))+' dias';return m<12?m+(m>1?' meses':' mês'):Math.floor(m/12)+'a '+(m%12)+'m'}
+function renderEquipe(){
+  [...$('#e-filter').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.eFilter));
+  const t=today(), q=S.eSearch.toLowerCase();
+  const list=people().filter(p=>{const on=!inativoEm(p,t);return(S.eFilter==='todos'||(S.eFilter==='ativos')===on)&&p.nome.toLowerCase().includes(q)})
+    .sort((a,b)=>(inativoEm(a,t)-inativoEm(b,t))||fnOrder(fnAtual(a))-fnOrder(fnAtual(b))||byName(a,b));
+  $('#e-table').replaceChildren(el('thead',{},el('tr',{},el('th',{},'Nome'),el('th',{},'Função'),el('th',{},'Admissão'),el('th',{},'Tempo de casa'),el('th',{},'Histórico de função'),el('th',{},'Situação'))),
+    el('tbody',{},list.length?list.map(p=>{const fs=fnsSorted(p),inat=inativoEm(p,t);return el('tr',{class:'click',onclick:()=>openPerson(p.id)},
+      el('td',{class:inat?'inativo':'',style:inat?'':'font-weight:600'},p.nome,p.matricula?el('div',{class:'sub',style:inat?'color:#ff8a8a':''},'Mat. '+p.matricula):''),el('td',{},fnAtual(p)),
+      el('td',{},p.admissao?br(p.admissao):el('span',{class:'sub'},'antes de '+br(inicio(p)))),
+      el('td',{},p.admissao?tempo(p.admissao,p.desligamento||t):''),
+      el('td',{class:'sub'},fs.length>1?fs.map(f=>f.funcao+' ('+br(f.inicio)+')').join(' → '):'—'),
+      el('td',{},inat?el('span',{class:'pill off'},'Inativo desde '+br(p.desligamento)+(p.tipoDeslig?' · '+p.tipoDeslig:'')):p.desligamento?el('span',{class:'pill ev-dem'},'Sai em '+br(p.desligamento)):el('span',{class:'pill on'},'Ativo')))}):
+      el('tr',{},el('td',{colspan:6,class:'empty'},el('b',{},'Ninguém encontrado'),'Use "Novo colaborador" para cadastrar.'))));
+}
+function slug(s){return s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'pessoa'}
+function openPerson(id){
+  const isNew=!id, t=today();
+  const c=isNew?{nome:'',matricula:'',admissao:t,funcoes:[{funcao:S.funcoes[S.funcoes.length-1]||'',inicio:t}],desligamento:'',tipoDeslig:'',obsDeslig:'',obs:''}:JSON.parse(JSON.stringify(S.colab[id]));
+  c.funcoes=arr(c.funcoes);
+  const ov=$('#overlay'), close=()=>ov.replaceChildren();
+  const fsel=(v,idA)=>{const s=el('select',{id:idA},S.funcoes.map(f=>el('option',{value:f},f)));if(v&&!S.funcoes.includes(v))s.append(el('option',{value:v},v));s.value=v;return s};
+  const nome=el('input',{type:'text',id:'p-nome',value:c.nome}), mat=el('input',{type:'text',id:'p-mat',value:c.matricula||''});
+  const adm=el('input',{type:'date',id:'p-adm',value:c.admissao||''});
+  const hist=el('div',{class:'hist'});
+  function drawHist(){hist.replaceChildren(...c.funcoes.map((f,i)=>el('div',{},
+    i===0?el('span',{class:'sub',style:'min-width:74px'},'Entrada'):el('span',{class:'pill ev-pro'},'Promoção'),
+    (()=>{const s=fsel(f.funcao,'p-f'+i);s.onchange=e=>f.funcao=e.target.value;return s})(),
+    (()=>{const d=el('input',{type:'date',id:'p-fd'+i,value:f.inicio});d.onchange=e=>f.inicio=e.target.value;return d})(),
+    i>0?el('button',{class:'btn sm ghost danger',type:'button',onclick:()=>{c.funcoes.splice(i,1);drawHist()}},'Remover'):'')))}
+  drawHist();
+  const nf=fsel(S.funcoes[0],'p-nf'), nd=el('input',{type:'date',id:'p-nd',value:t});
+  const dl=el('input',{type:'date',id:'p-dl',value:c.desligamento||''});
+  const tp=el('select',{id:'p-tp'},el('option',{value:''},'—'),TIPOS.map(x=>el('option',{value:x},x)));tp.value=c.tipoDeslig||'';
+  const odl=el('input',{type:'text',id:'p-odl',value:c.obsDeslig||''}), obs=el('textarea',{id:'p-obs',rows:3});obs.value=c.obs||'';
+  const occ=[];if(!isNew){for(const[ym,m]of Object.entries(S.mes)){const r=m&&m[id];if(!r)continue;for(const[dd,e]of Object.entries(r))if(e&&e.c)occ.push({d:ym+'-'+dd,...e})}}
+  occ.sort((a,b)=>a.d<b.d?1:-1);
+  const tot={};occ.forEach(o=>tot[o.c]=(tot[o.c]||0)+1);
+  const notes=occ.filter(o=>o.o||(o.c!=='P'&&o.c!=='FE'&&o.c!=='H'));
+  async function save(){
+    c.nome=nome.value.trim().toUpperCase();c.matricula=mat.value.trim();c.admissao=adm.value;c.desligamento=dl.value;c.tipoDeslig=dl.value?(tp.value||'Voluntária'):'';c.obsDeslig=odl.value.trim();c.obs=obs.value.trim();
+    if(!c.nome){toast('Informe o nome');return}
+    if(!c.funcoes.length||!c.funcoes[0].funcao){toast('Informe a função');return}
+    c.funcoes.sort((a,b)=>a.inicio<b.inicio?-1:1);
+    if(c.admissao&&c.funcoes[0].inicio>c.admissao)c.funcoes[0].inicio=c.admissao;
+    const pid=id||slug(c.nome)+'-'+Math.random().toString(36).slice(2,6);
+    try{await Store.update({['colab/'+pid]:c});close();toast(isNew?'Colaborador cadastrado':'Cadastro salvo')}catch(e){toast('Não foi possível salvar')}
+  }
+  const inat=!isNew&&inativoEm(c,t);
+  ov.replaceChildren(el('div',{class:'scrim',onclick:close}),el('aside',{class:'drawer',role:'dialog','aria-label':'Cadastro do colaborador'},
+    el('div',{class:'hd'},el('h2',{},isNew?'Novo colaborador':el('span',{class:inat?'inativo':'',style:inat?'padding:0 6px':''},c.nome)),el('button',{class:'btn ghost',onclick:close},'Fechar')),
+    el('div',{class:'fld'},el('label',{for:'p-nome'},'Nome completo'),nome),
+    el('div',{class:'row2'},el('div',{class:'fld'},el('label',{for:'p-mat'},'Matrícula'),mat),el('div',{class:'fld'},el('label',{for:'p-adm'},'Admissão'),adm)),
+    !isNew&&!c.admissao?el('p',{class:'note',style:'margin-top:-6px'},'Já estava na equipe quando o histórico começou. Preencha a admissão real se souber.'):'',
+    el('h3',{style:'margin-top:8px'},'Funções e promoções'),hist,
+    el('div',{class:'bar',style:'margin-bottom:6px'},el('span',{class:'sub'},'Nova função a partir de'),nf,nd,el('button',{class:'btn sm',type:'button',onclick:()=>{c.funcoes.push({funcao:nf.value,inicio:nd.value,obs:'Promoção'});c.funcoes.sort((a,b)=>a.inicio<b.inicio?-1:1);drawHist()}},'Adicionar promoção')),
+    el('p',{class:'note'},'O colaborador conta na função anterior até a véspera da data e na nova a partir dela.'),
+    el('h3',{style:'margin-top:16px'},'Desligamento'),
+    el('div',{class:'row2'},el('div',{class:'fld'},el('label',{for:'p-dl'},'Data de saída'),dl),el('div',{class:'fld'},el('label',{for:'p-tp'},'Tipo'),tp)),
+    el('div',{class:'fld'},el('label',{for:'p-odl'},'Motivo / observação'),odl),
+    el('div',{class:'fld'},el('label',{for:'p-obs'},'Observações gerais'),obs),
+    el('div',{class:'bar'},el('div',{class:'grow'}),el('button',{class:'btn ghost',onclick:close},'Cancelar'),el('button',{class:'btn pri',onclick:save},isNew?'Cadastrar':'Salvar cadastro')),
+    !isNew?el('div',{},el('h3',{style:'margin-top:12px'},'Histórico de ocorrências'),
+      el('div',{class:'legend',style:'margin-bottom:10px'},Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>el('span',{},codeChip(k),v+' '+(CN[k]||k).toLowerCase()))),
+      notes.length?notes.map(o=>el('div',{class:'occ'},el('span',{class:'dt'},br(o.d)),codeChip(o.c),el('span',{},o.o||CN[o.c]))):el('p',{class:'sub'},'Nenhuma ocorrência registrada.')):''));
+  setTimeout(()=>nome.focus(),0);
+}
+function openFuncoes(){
+  const ov=$('#overlay'),close=()=>ov.replaceChildren();let list=[...S.funcoes];
+  const box=el('div',{});
+  const draw=()=>box.replaceChildren(...list.map((f,i)=>el('div',{class:'bar',style:'margin-bottom:6px'},el('span',{class:'grow',style:'font-weight:600'},f),
+    el('button',{class:'btn sm',disabled:i===0,onclick:()=>{[list[i-1],list[i]]=[list[i],list[i-1]];draw()}},'▲'),
+    el('button',{class:'btn sm ghost danger',onclick:()=>{if(people().some(p=>p.funcoes.some(x=>x.funcao===f))){toast('Função em uso no histórico; não pode ser removida');return}list.splice(i,1);draw()}},'Remover'))));
+  draw();
+  const inp=el('input',{type:'text',id:'f-new',placeholder:'Ex.: OPERADOR DE EMPILHADEIRA'});
+  ov.replaceChildren(el('div',{class:'scrim',onclick:close}),el('aside',{class:'drawer'},el('div',{class:'hd'},el('h2',{},'Funções'),el('button',{class:'btn ghost',onclick:close},'Fechar')),
+    el('p',{class:'note'},'A ordem define a ordem dos grupos nas telas (do cargo mais alto para o operacional).'),box,
+    el('div',{class:'bar'},inp,el('button',{class:'btn',onclick:()=>{const v=inp.value.trim().toUpperCase();if(v&&!list.includes(v)){list.push(v);inp.value='';draw()}}},'Adicionar')),
+    el('div',{class:'bar'},el('div',{class:'grow'}),el('button',{class:'btn pri',onclick:()=>Store.update({'config/funcoes':list}).then(()=>{close();toast('Funções salvas')})},'Salvar funções'))));
+}
+function backup(){download('frequencia-backup-'+today()+'.json',JSON.stringify({colab:S.colab,mes:S.mes,feriados:S.feriados,config:{funcoes:S.funcoes}},null,1),'application/json')}
+
+/* ================= Navegação e carga ================= */
+function render(){
+  if(!['colab','mes','feriados'].every(k=>S.loaded[k]))return;
+  if(!Object.keys(S.colab).length){showImport();return}
+  $('#boot').hidden=true;
+  for(const t of['grade','ind','equipe'])$('#v-'+t).hidden=S.tab!==t;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+  ({grade:renderGrade,ind:renderInd,equipe:renderEquipe})[S.tab]();
+}
+function showImport(){
+  const b=$('#boot');b.hidden=false;['grade','ind','equipe'].forEach(t=>$('#v-'+t).hidden=true);
+  b.replaceChildren(el('b',{},'Base vazia'),el('p',{},'Importe o histórico da planilha ABSENTEÍSMO (29/09/25 a 06/10/26, 21 colaboradores) para começar.'),
+    el('button',{class:'btn pri',onclick:async e=>{e.target.disabled=true;const sd=JSON.parse($('#seed').textContent);
+      try{await Store.update({colab:sd.colab,mes:sd.mes,feriados:sd.feriados,'config/funcoes':sd.funcoes});toast('Histórico importado')}catch(err){e.target.disabled=false;toast('Falha ao importar')}}},'Importar histórico'),
+    el('p',{class:'note',style:'margin-top:16px'},'Ou cadastre a equipe do zero:'),el('button',{class:'btn',onclick:()=>{S.colab={_:{}};delete S.colab._;openPerson(null)}},'Novo colaborador'));
+}
+function setTab(t){S.tab=t;try{localStorage.setItem('freq-tab',t)}catch(e){}render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('#g-month').onchange=e=>{if(e.target.value){S.gMonth=e.target.value;S.sel=null;renderGrade()}};
+$('#g-prev').onclick=()=>{S.gMonth=ymAdd(S.gMonth,-1);S.sel=null;renderGrade()};$('#g-next').onclick=()=>{S.gMonth=ymAdd(S.gMonth,1);S.sel=null;renderGrade()};
+$('#g-filter').onclick=e=>{const f=e.target.dataset&&e.target.dataset.f;if(f){S.gFilter=f;renderGrade()}};
+$('#g-csv').onclick=gCSV;
+$('#i-mode').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){S.iMode=m;renderInd()}};
+$('#i-month').onchange=e=>{if(e.target.value){S.iMonth=e.target.value;renderInd()}};
+$('#i-prev').onclick=()=>{S.iMonth=ymAdd(S.iMonth,-1);renderInd()};$('#i-next').onclick=()=>{S.iMonth=ymAdd(S.iMonth,1);renderInd()};
+$('#i-de').onchange=e=>{if(e.target.value){S.iDe=e.target.value;renderInd()}};$('#i-ate').onchange=e=>{if(e.target.value){S.iAte=e.target.value;renderInd()}};
+$('#i-fn').onchange=e=>{S.iFn=e.target.value;renderInd()};
+$('#e-filter').onclick=e=>{const f=e.target.dataset&&e.target.dataset.f;if(f){S.eFilter=f;renderEquipe()}};
+$('#e-search').oninput=e=>{S.eSearch=e.target.value;renderEquipe()};
+$('#e-new').onclick=()=>openPerson(null);$('#e-funcoes').onclick=openFuncoes;$('#e-backup').onclick=backup;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#overlay').replaceChildren()});
+legend($('#g-legend'));
+
+const t0=today();S.gMonth=ymOf(t0);S.sel=t0;S.iMonth=ymOf(t0);S.iDe=ymOf(t0)+'-01';S.iAte=t0;
+try{const t=localStorage.getItem('freq-tab');if(t&&['grade','ind','equipe'].includes(t))S.tab=t}catch(e){}
+
+function start(){
+  $('#login').hidden=true;$('#app').hidden=false;$('#demo').hidden=!DEMO;$('#who-name').textContent=S.user.nome;
+  Store.listen('config/funcoes',v=>{const l=arr(v);if(l.length)S.funcoes=l;render()});
+  Store.listen('colab',v=>{S.colab=v||{};S.loaded.colab=true;render()});
+  Store.listen('mes',v=>{S.mes=v||{};S.loaded.mes=true;if(!$('#overlay').querySelector('.drawer'))render()});
+  Store.listen('feriados',v=>{S.feriados=v||{};S.loaded.feriados=true;render()});
+}
+$('#login-form').onsubmit=e=>{e.preventDefault();
+  const u=$('#lg-u').value.trim().toLowerCase(),s=$('#lg-s').value;
+  const f=USUARIOS.find(x=>x.usuario.toLowerCase()===u&&x.senha===s);
+  if(!f){$('#lg-err').textContent='Usuário ou senha incorretos.';return}
+  S.user={usuario:f.usuario,nome:f.nome||f.usuario};try{sessionStorage.setItem('freq-user',JSON.stringify(S.user))}catch(e){}
+  start()};
+$('#logout').onclick=()=>{try{sessionStorage.removeItem('freq-user')}catch(e){}location.reload()};
+try{const u=JSON.parse(sessionStorage.getItem('freq-user')||'null');if(u&&USUARIOS.some(x=>x.usuario===u.usuario)){S.user=u}}catch(e){}
+if(S.user)start();else{$('#login').hidden=false;setTimeout(()=>$('#lg-u').focus(),0)}
+})();
+</script>
+</body>
+</html>
