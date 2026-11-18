@@ -242,9 +242,11 @@ const RAIZ = "frequencia"; // nó do Realtime Database onde tudo é gravado
     <div class="bar">
       <h2>Equipe</h2><div class="grow"></div>
       <div class="seg" id="e-filter"><button data-f="ativos" aria-pressed="true">Ativos</button><button data-f="deslig" aria-pressed="false">Inativos</button><button data-f="todos" aria-pressed="false">Todos</button></div>
-      <input type="text" id="e-search" placeholder="Buscar nome" aria-label="Buscar nome">
+      <input type="text" id="e-search" placeholder="Buscar nome, CPF ou telefone" aria-label="Buscar nome, CPF ou telefone">
       <button class="btn" id="e-funcoes">Funções</button>
       <button class="btn" id="e-motivos">Motivos</button>
+      <button class="btn" id="e-xls">Exportar Excel</button>
+      <button class="btn" id="e-print">Imprimir relação</button>
       <button class="btn" id="e-backup">Baixar backup</button>
       <button class="btn pri" id="e-new">Novo colaborador</button>
     </div>
@@ -612,28 +614,86 @@ function renderChart(){
 
 /* ================= EQUIPE ================= */
 function tempo(a,b){if(!a)return'';const d1=pd(a),d2=pd(b);let m=(d2.getFullYear()-d1.getFullYear())*12+d2.getMonth()-d1.getMonth();if(d2.getDate()<d1.getDate())m--;if(m<1)return Math.max(0,Math.round((d2-d1)/864e5))+' dias';return m<12?m+(m>1?' meses':' mês'):Math.floor(m/12)+'a '+(m%12)+'m'}
+const dig=s=>String(s||'').replace(/\D/g,'');
+function fmtCPF(v){const d=dig(v).slice(0,11);return d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2')}
+function fmtTel(v){const d=dig(v).slice(0,11);if(d.length<=2)return d?'('+d:'';if(d.length<=6)return`(${d.slice(0,2)}) ${d.slice(2)}`;if(d.length<=10)return`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;return`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`}
+function cpfValido(v){const d=dig(v);if(d.length!==11||/^(\d)\1+$/.test(d))return false;
+  for(const n of[9,10]){let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=(s*10)%11%10;if(r!==+d[n])return false}return true}
+function eList(){
+  const t=today(), q=S.eSearch.toLowerCase().trim(), qd=dig(q);
+  return people().filter(p=>{const on=!inativoEm(p,t);
+      const hit=!q||p.nome.toLowerCase().includes(q)||(qd.length>=3&&(dig(p.cpf).includes(qd)||dig(p.telefone).includes(qd)));
+      return(S.eFilter==='todos'||(S.eFilter==='ativos')===on)&&hit})
+    .sort((a,b)=>(inativoEm(a,t)-inativoEm(b,t))||fnOrder(fnAtual(a))-fnOrder(fnAtual(b))||byName(a,b));
+}
+function situacao(p,t){return inativoEm(p,t)?'Inativo desde '+br(p.desligamento)+(p.tipoDeslig?' · '+p.tipoDeslig:''):p.desligamento?'Sai em '+br(p.desligamento):'Ativo'}
 function renderEquipe(){
   [...$('#e-filter').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.eFilter));
-  const t=today(), q=S.eSearch.toLowerCase();
-  const list=people().filter(p=>{const on=!inativoEm(p,t);return(S.eFilter==='todos'||(S.eFilter==='ativos')===on)&&p.nome.toLowerCase().includes(q)})
-    .sort((a,b)=>(inativoEm(a,t)-inativoEm(b,t))||fnOrder(fnAtual(a))-fnOrder(fnAtual(b))||byName(a,b));
-  $('#e-table').replaceChildren(el('thead',{},el('tr',{},el('th',{},'Nome'),el('th',{},'Função'),el('th',{},'Admissão'),el('th',{},'Tempo de casa'),el('th',{},'Histórico de função'),el('th',{},'Situação'))),
+  const t=today(), list=eList();
+  $('#e-table').replaceChildren(el('thead',{},el('tr',{},['Nome','CPF','Telefone','Função','Admissão','Tempo de casa','Histórico de função','Situação'].map(h=>el('th',{},h)))),
     el('tbody',{},list.length?list.map(p=>{const fs=fnsSorted(p),inat=inativoEm(p,t);return el('tr',{class:'click',onclick:()=>openPerson(p.id)},
-      el('td',{class:inat?'inativo':'',style:inat?'':'font-weight:600'},p.nome,p.matricula?el('div',{class:'sub',style:inat?'color:#ff8a8a':''},'Mat. '+p.matricula):''),el('td',{},fnAtual(p)),
+      el('td',{class:inat?'inativo':'',style:inat?'':'font-weight:600'},p.nome,p.matricula?el('div',{class:'sub',style:inat?'color:#ff8a8a':''},'Mat. '+p.matricula):''),
+      el('td',{style:'white-space:nowrap'},p.cpf?fmtCPF(p.cpf):el('span',{class:'sub'},'—')),
+      el('td',{style:'white-space:nowrap'},p.telefone?fmtTel(p.telefone):el('span',{class:'sub'},'—')),
+      el('td',{},fnAtual(p)),
       el('td',{},p.admissao?br(p.admissao):el('span',{class:'sub'},'antes de '+br(inicio(p)))),
       el('td',{},p.admissao?tempo(p.admissao,p.desligamento||t):''),
       el('td',{class:'sub'},fs.length>1?fs.map(f=>f.funcao+' ('+br(f.inicio)+')').join(' → '):'—'),
-      el('td',{},inat?el('span',{class:'pill off'},'Inativo desde '+br(p.desligamento)+(p.tipoDeslig?' · '+p.tipoDeslig:'')):p.desligamento?el('span',{class:'pill ev-dem'},'Sai em '+br(p.desligamento)):el('span',{class:'pill on'},'Ativo')))}):
-      el('tr',{},el('td',{colspan:6,class:'empty'},el('b',{},'Ninguém encontrado'),'Use "Novo colaborador" para cadastrar.'))));
+      el('td',{},el('span',{class:'pill '+(inat?'off':p.desligamento?'ev-dem':'on')},situacao(p,t))))}):
+      el('tr',{},el('td',{colspan:8,class:'empty'},el('b',{},'Ninguém encontrado'),'Use "Novo colaborador" para cadastrar.'))));
+}
+function eRows(){const t=today();return eList().map((p,i)=>({n:i+1,nome:p.nome,mat:p.matricula||'',cpf:p.cpf?fmtCPF(p.cpf):'',tel:p.telefone?fmtTel(p.telefone):'',
+  fn:fnAtual(p),adm:p.admissao?br(p.admissao):'',casa:p.admissao?tempo(p.admissao,p.desligamento||t):'',sit:situacao(p,t),inat:inativoEm(p,t)}))}
+const filtroNome=()=>({ativos:'Ativos',deslig:'Inativos',todos:'Todos'}[S.eFilter])+(S.eSearch?` · busca "${S.eSearch}"`:'');
+function eExcel(){
+  const rows=eRows();if(!rows.length){toast('Nenhum colaborador na lista');return}
+  const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const lines=[['Nº','Nome','Matrícula','CPF','Telefone','Função','Admissão','Tempo de casa','Situação'].map(q).join(';'),
+    ...rows.map(r=>[r.n,r.nome,r.mat,r.cpf,r.tel,r.fn,r.adm,r.casa,r.sit].map(q).join(';'))];
+  download('relacao-funcionarios-'+S.eFilter+'-'+today()+'.csv','﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');
+}
+function ePrint(){
+  const rows=eRows();if(!rows.length){toast('Nenhum colaborador na lista');return}
+  const porFn={};rows.forEach(r=>{if(!r.inat)porFn[r.fn]=(porFn[r.fn]||0)+1});
+  const resumo=Object.entries(porFn).sort((a,b)=>fnOrder(a[0])-fnOrder(b[0])).map(([f,n])=>`${esc(f)}: <b>${n}</b>`).join(' &nbsp;·&nbsp; ');
+  const ativos=rows.filter(r=>!r.inat).length, inat=rows.length-ativos;
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relação de funcionários</title><style>
+@page{size:A4 landscape;margin:12mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#111;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1A3A6E;padding-bottom:6px;margin-bottom:8px}
+.hd h1{margin:0;font-size:20px;color:#1A3A6E;letter-spacing:.02em}.hd .s{color:#555;font-size:11px}
+.res{margin:0 0 8px;font-size:11px;color:#333}
+table{border-collapse:collapse;width:100%}th{background:#1A3A6E;color:#fff;text-align:left;padding:5px 6px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+td{border-bottom:1px solid #ccc;padding:5px 6px;vertical-align:top}tr:nth-child(even) td{background:#f3f5f9}
+td.n{text-align:right;color:#666;width:28px}td.nw{white-space:nowrap}
+tr.in td.nome{background:#000!important;color:#ff2b2b;font-weight:800}
+thead{display:table-header-group}tr{page-break-inside:avoid}
+.ft{margin-top:10px;font-size:10px;color:#666;display:flex;justify-content:space-between}
+</style></head><body>
+<div class="hd"><div><h1>PORTOEX · Relação de funcionários</h1><div class="s">Logística interna · Filtro: ${esc(filtroNome())}</div></div>
+<div class="s">Emitido em ${new Date().toLocaleString('pt-BR')} por ${esc(S.user?S.user.nome:'')}</div></div>
+<p class="res">${rows.length} colaboradores na lista · ${ativos} ativos${inat?` · ${inat} inativos`:''}${resumo?` &nbsp;|&nbsp; Ativos por função: ${resumo}`:''}</p>
+<table><thead><tr><th>Nº</th><th>Nome</th><th>Matrícula</th><th>CPF</th><th>Telefone</th><th>Função</th><th>Admissão</th><th>Tempo de casa</th><th>Situação</th></tr></thead><tbody>
+${rows.map(r=>`<tr class="${r.inat?'in':''}"><td class="n">${r.n}</td><td class="nome">${esc(r.nome)}</td><td>${esc(r.mat)}</td><td class="nw">${esc(r.cpf)}</td><td class="nw">${esc(r.tel)}</td><td>${esc(r.fn)}</td><td class="nw">${esc(r.adm)}</td><td class="nw">${esc(r.casa)}</td><td>${esc(r.sit)}</td></tr>`).join('')}
+</tbody></table>
+<div class="ft"><span>Documento interno · contém dados pessoais (CPF e telefone)</span><span>Frequência da Equipe · Portoex</span></div>
+</body></html>`;
+  let fr=document.getElementById('print-frame');if(fr)fr.remove();
+  fr=el('iframe',{id:'print-frame',style:'position:fixed;right:0;bottom:0;width:0;height:0;border:0'});document.body.append(fr);
+  const d=fr.contentWindow.document;d.open();d.write(html);d.close();
+  setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast('Não foi possível abrir a impressão')}},300);
 }
 function slug(s){return s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'pessoa'}
 function openPerson(id){
   const isNew=!id, t=today();
-  const c=isNew?{nome:'',matricula:'',admissao:t,funcoes:[{funcao:S.funcoes[S.funcoes.length-1]||'',inicio:t}],desligamento:'',tipoDeslig:'',obsDeslig:'',obs:''}:JSON.parse(JSON.stringify(S.colab[id]));
+  const c=isNew?{nome:'',matricula:'',cpf:'',telefone:'',admissao:t,funcoes:[{funcao:S.funcoes[S.funcoes.length-1]||'',inicio:t}],desligamento:'',tipoDeslig:'',obsDeslig:'',obs:''}:JSON.parse(JSON.stringify(S.colab[id]));
   c.funcoes=arr(c.funcoes);
   const ov=$('#overlay'), close=()=>ov.replaceChildren();
   const fsel=(v,idA)=>{const s=el('select',{id:idA},S.funcoes.map(f=>el('option',{value:f},f)));if(v&&!S.funcoes.includes(v))s.append(el('option',{value:v},v));s.value=v;return s};
   const nome=el('input',{type:'text',id:'p-nome',value:c.nome}), mat=el('input',{type:'text',id:'p-mat',value:c.matricula||''});
+  const cpf=el('input',{type:'text',id:'p-cpf',value:c.cpf?fmtCPF(c.cpf):'',inputmode:'numeric',placeholder:'000.000.000-00',maxlength:'14',oninput:e=>{e.target.value=fmtCPF(e.target.value)}});
+  const tel=el('input',{type:'text',id:'p-tel',value:c.telefone?fmtTel(c.telefone):'',inputmode:'tel',placeholder:'(47) 99999-9999',maxlength:'15',oninput:e=>{e.target.value=fmtTel(e.target.value)}});
   const adm=el('input',{type:'date',id:'p-adm',value:c.admissao||''});
   const hist=el('div',{class:'hist'});
   function drawHist(){hist.replaceChildren(...c.funcoes.map((f,i)=>el('div',{},
@@ -651,7 +711,10 @@ function openPerson(id){
   const tot={};occ.forEach(o=>tot[o.c]=(tot[o.c]||0)+1);
   const notes=occ.filter(o=>o.o||(o.c!=='P'&&o.c!=='FE'&&o.c!=='H'));
   async function save(){
-    c.nome=nome.value.trim().toUpperCase();c.matricula=mat.value.trim();c.admissao=adm.value;c.desligamento=dl.value;c.tipoDeslig=dl.value?(tp.value||'Voluntária'):'';c.obsDeslig=odl.value.trim();c.obs=obs.value.trim();
+    c.nome=nome.value.trim().toUpperCase();c.matricula=mat.value.trim();c.cpf=dig(cpf.value);c.telefone=dig(tel.value);
+    if(c.cpf&&!cpfValido(c.cpf)){toast('CPF inválido. Confira os números.');cpf.focus();return}
+    if(c.cpf&&people().some(x=>x.id!==id&&dig(x.cpf)===c.cpf)){toast('Já existe outro colaborador com este CPF.');cpf.focus();return}
+    if(c.telefone&&c.telefone.length<10){toast('Telefone incompleto. Informe DDD e número.');tel.focus();return}c.admissao=adm.value;c.desligamento=dl.value;c.tipoDeslig=dl.value?(tp.value||'Voluntária'):'';c.obsDeslig=odl.value.trim();c.obs=obs.value.trim();
     if(!c.nome){toast('Informe o nome');return}
     if(!c.funcoes.length||!c.funcoes[0].funcao){toast('Informe a função');return}
     c.funcoes.sort((a,b)=>a.inicio<b.inicio?-1:1);
@@ -663,6 +726,7 @@ function openPerson(id){
   ov.replaceChildren(el('div',{class:'scrim',onclick:close}),el('aside',{class:'drawer',role:'dialog','aria-label':'Cadastro do colaborador'},
     el('div',{class:'hd'},el('h2',{},isNew?'Novo colaborador':el('span',{class:inat?'inativo':'',style:inat?'padding:0 6px':''},c.nome)),el('button',{class:'btn ghost',onclick:close},'Fechar')),
     el('div',{class:'fld'},el('label',{for:'p-nome'},'Nome completo'),nome),
+    el('div',{class:'row2'},el('div',{class:'fld'},el('label',{for:'p-cpf'},'CPF'),cpf),el('div',{class:'fld'},el('label',{for:'p-tel'},'Telefone'),tel)),
     el('div',{class:'row2'},el('div',{class:'fld'},el('label',{for:'p-mat'},'Matrícula'),mat),el('div',{class:'fld'},el('label',{for:'p-adm'},'Admissão'),adm)),
     !isNew&&!c.admissao?el('p',{class:'note',style:'margin-top:-6px'},'Já estava na equipe quando o histórico começou. Preencha a admissão real se souber.'):'',
     el('h3',{style:'margin-top:8px'},'Funções e promoções'),hist,
@@ -759,7 +823,7 @@ $('#i-de').onchange=e=>{if(e.target.value){S.iDe=e.target.value;renderInd()}};$(
 $('#i-fn').onchange=e=>{S.iFn=e.target.value;renderInd()};
 $('#e-filter').onclick=e=>{const f=e.target.dataset&&e.target.dataset.f;if(f){S.eFilter=f;renderEquipe()}};
 $('#e-search').oninput=e=>{S.eSearch=e.target.value;renderEquipe()};
-$('#e-new').onclick=()=>openPerson(null);$('#g-motivos').onclick=openMotivos;$('#e-motivos').onclick=openMotivos;$('#e-funcoes').onclick=openFuncoes;$('#e-backup').onclick=backup;
+$('#e-new').onclick=()=>openPerson(null);$('#g-motivos').onclick=openMotivos;$('#e-motivos').onclick=openMotivos;$('#e-funcoes').onclick=openFuncoes;$('#e-backup').onclick=backup;$('#e-xls').onclick=eExcel;$('#e-print').onclick=ePrint;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#overlay').replaceChildren()});
 legend($('#g-legend'));
 
