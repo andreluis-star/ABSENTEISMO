@@ -142,6 +142,7 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
 .codes button{border:1px solid var(--line);background:var(--surface2);border-radius:4px;padding:4px 0;width:44px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}
 .codes button[aria-pressed="true"]{border-color:transparent}
 .occ{font-size:13px;border-bottom:1px solid var(--line);padding:6px 0;display:flex;gap:8px;align-items:flex-start}
+.reat{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px}
 .occ .dt{color:var(--muted);white-space:nowrap;min-width:74px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:6px;z-index:60;font-weight:500;max-width:calc(100% - 32px)}
 .note{font-size:12px;color:var(--muted);line-height:1.5}
@@ -733,6 +734,10 @@ function openPerson(id){
     el('div',{class:'bar',style:'margin-bottom:6px'},el('span',{class:'sub'},'Nova função a partir de'),nf,nd,el('button',{class:'btn sm',type:'button',onclick:()=>{c.funcoes.push({funcao:nf.value,inicio:nd.value,obs:'Promoção'});c.funcoes.sort((a,b)=>a.inicio<b.inicio?-1:1);drawHist()}},'Adicionar promoção')),
     el('p',{class:'note'},'O colaborador conta na função anterior até a véspera da data e na nova a partir dela.'),
     el('h3',{style:'margin-top:16px'},'Desligamento'),
+    !isNew&&c.desligamento?el('div',{class:'reat'},
+      el('div',{},el('b',{},inat?'Inativo desde '+br(c.desligamento):'Saída programada para '+br(c.desligamento)),c.tipoDeslig?' · '+c.tipoDeslig:'',
+        el('div',{class:'note',style:'margin-top:2px'},'Voltou de afastamento ou o desligamento foi lançado por engano? Reative o colaborador.')),
+      el('button',{class:'btn pri',type:'button',onclick:()=>openReativar(id)},'Reativar colaborador')):'',
     el('div',{class:'row2'},el('div',{class:'fld'},el('label',{for:'p-dl'},'Data de saída'),dl),el('div',{class:'fld'},el('label',{for:'p-tp'},'Tipo'),tp)),
     el('div',{class:'fld'},el('label',{for:'p-odl'},'Motivo / observação'),odl),
     el('div',{class:'fld'},el('label',{for:'p-obs'},'Observações gerais'),obs),
@@ -741,6 +746,39 @@ function openPerson(id){
       el('div',{class:'legend',style:'margin-bottom:10px'},Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>el('span',{},codeChip(k),v+' '+(CN[k]||k).toLowerCase()))),
       notes.length?notes.map(o=>el('div',{class:'occ'},el('span',{class:'dt'},br(o.d)),codeChip(o.c),el('span',{},o.o||CN[o.c]))):el('p',{class:'sub'},'Nenhuma ocorrência registrada.')):''));
   setTimeout(()=>nome.focus(),0);
+}
+function openReativar(id){
+  const c=S.colab[id];if(!c||!c.desligamento){toast('Colaborador já está ativo');return}
+  const ov=$('#overlay'),close=()=>ov.replaceChildren(),t=today(),saida=c.desligamento;
+  const af=CODES.find(x=>x.c==='AF')||CODES.find(x=>x.cat==='abonado'&&/afast/i.test(x.n));
+  const ret=el('input',{type:'date',id:'r-ret',value:t>saida?t:saida});
+  const chk=el('input',{type:'checkbox',id:'r-af',checked:!!af});
+  const info=el('p',{class:'note',style:'margin:4px 0 0'});
+  const upd=()=>{const r=ret.value;info.textContent=af&&chk.checked&&r>saida
+    ?`Serão lançados ${days(saida,add(r,-1)).length} dias como ${af.c} (${af.n}) de ${br(saida)} até ${br(add(r,-1))}. Dias que já têm outro lançamento são mantidos.`
+    :r>saida?'O período entre a saída e o retorno ficará sem lançamento (a pessoa conta como ativa nesses dias).':'O desligamento será apenas removido, como se nunca tivesse ocorrido.'};
+  ret.onchange=upd;chk.onchange=upd;
+  const motivo=el('input',{type:'text',id:'r-mot',value:'Retorno de afastamento'});
+  async function go(){
+    const r=ret.value;if(!r){toast('Informe a data de retorno');return}
+    const u={[`colab/${id}/desligamento`]:'',[`colab/${id}/tipoDeslig`]:'',[`colab/${id}/obsDeslig`]:''};
+    const old=reg(id,saida);if(old&&isDeslig(old.c))u[`mes/${ymOf(saida)}/${id}/${saida.slice(8,10)}`]=null;
+    if(af&&chk.checked&&r>saida){for(const d of days(saida,add(r,-1))){const e=reg(id,d);if(e&&!isDeslig(e.c))continue;
+      u[`mes/${ymOf(d)}/${id}/${d.slice(8,10)}`]={c:af.c,o:(motivo.value.trim()||'Afastamento')+' (reativação)',...stamp()}}}
+    const nota=`Reativado em ${br(r)}${motivo.value.trim()?' — '+motivo.value.trim():''}. Desligamento anterior: ${br(saida)}${c.tipoDeslig?' · '+c.tipoDeslig:''}${c.obsDeslig?' · '+c.obsDeslig:''}${S.user?' · por '+S.user.nome:''}.`;
+    u[`colab/${id}/obs`]=(c.obs?c.obs+'\n':'')+nota;
+    try{await Store.update(u);close();toast(c.nome+' reativado')}catch(e){console.warn(e);toast('Não foi possível salvar. Verifique a conexão.')}
+  }
+  ov.replaceChildren(el('div',{class:'scrim',onclick:close}),el('div',{class:'pop',style:'left:50%;top:18%;transform:translateX(-50%);width:min(440px,92vw)'},
+    el('div',{style:'font-weight:700;font-size:16px'},'Reativar '+c.nome),
+    el('div',{class:'sub',style:'margin-bottom:10px'},'Desligado em '+br(saida)+(c.tipoDeslig?' · '+c.tipoDeslig:'')),
+    el('div',{class:'fld'},el('label',{for:'r-ret'},'Data de retorno'),ret),
+    el('div',{class:'fld'},el('label',{for:'r-mot'},'Motivo'),motivo),
+    af?el('label',{for:'r-af',style:'display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer'},chk,
+      el('span',{},'Lançar o período fora como ',codeChip(af.c),' '+af.n+' (não entra no absenteísmo)')):'',
+    info,
+    el('div',{class:'bar',style:'margin:12px 0 0;justify-content:flex-end'},el('button',{class:'btn ghost',onclick:close},'Cancelar'),el('button',{class:'btn pri',onclick:go},'Reativar'))));
+  upd();setTimeout(()=>ret.focus(),0);
 }
 function openFuncoes(){
   const ov=$('#overlay'),close=()=>ov.replaceChildren();let list=[...S.funcoes];
