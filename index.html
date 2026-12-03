@@ -754,16 +754,27 @@ function openReativar(id){
   const ret=el('input',{type:'date',id:'r-ret',value:t>saida?t:saida});
   const chk=el('input',{type:'checkbox',id:'r-af',checked:!!af});
   const info=el('p',{class:'note',style:'margin:4px 0 0'});
-  const upd=()=>{const r=ret.value;info.textContent=af&&chk.checked&&r>saida
-    ?`Serão lançados ${days(saida,add(r,-1)).length} dias como ${af.c} (${af.n}) de ${br(saida)} até ${br(add(r,-1))}. Dias que já têm outro lançamento são mantidos.`
+  // Proteção: desligamentos importados com data inválida (ex.: 01/01/0001)
+  // faziam a reativação lançar AF em milhares de dias. Só lançamos AF quando
+  // a data de saída é plausível e o período tem no máximo MAX_AF_DIAS dias;
+  // o lançamento também nunca começa antes da admissão.
+  const MAX_AF_DIAS=400,saidaOk=/^\d{4}-\d{2}-\d{2}$/.test(saida||'')&&saida>='2000-01-01';
+  const afIni=()=>{const a=inicio(c);return saidaOk&&a>saida?a:saida};
+  const afDias=r=>saidaOk&&r>afIni()?days(afIni(),add(r,-1)):[];
+  const afBloq=r=>r>saida&&(!saidaOk||afDias(r).length>MAX_AF_DIAS);
+  const retOk=r=>/^\d{4}-\d{2}-\d{2}$/.test(r||'')&&r>='2000-01-01'&&r<=add(t,60);
+  const upd=()=>{const r=ret.value;info.textContent=!retOk(r)?'Data de retorno inválida (use uma data a partir de 2000 e no máximo 60 dias à frente).'
+    :af&&chk.checked&&afBloq(r)?`A data de saída registrada (${saidaOk?br(saida):saida||'vazia'}) não é confiável ou o período passa de ${MAX_AF_DIAS} dias, então nada será lançado como ${af.c}. Se houve afastamento, lance o período na grade.`
+    :af&&chk.checked&&r>saida?`Serão lançados ${afDias(r).length} dias como ${af.c} (${af.n}) de ${br(afIni())} até ${br(add(r,-1))}. Dias que já têm outro lançamento são mantidos.`
     :r>saida?'O período entre a saída e o retorno ficará sem lançamento (a pessoa conta como ativa nesses dias).':'O desligamento será apenas removido, como se nunca tivesse ocorrido.'};
   ret.onchange=upd;chk.onchange=upd;
   const motivo=el('input',{type:'text',id:'r-mot',value:'Retorno de afastamento'});
   async function go(){
     const r=ret.value;if(!r){toast('Informe a data de retorno');return}
+    if(!retOk(r)){toast('Data de retorno inválida');return}
     const u={[`colab/${id}/desligamento`]:'',[`colab/${id}/tipoDeslig`]:'',[`colab/${id}/obsDeslig`]:''};
-    const old=reg(id,saida);if(old&&isDeslig(old.c))u[`mes/${ymOf(saida)}/${id}/${saida.slice(8,10)}`]=null;
-    if(af&&chk.checked&&r>saida){for(const d of days(saida,add(r,-1))){const e=reg(id,d);if(e&&!isDeslig(e.c))continue;
+    const old=saidaOk?reg(id,saida):null;if(old&&isDeslig(old.c))u[`mes/${ymOf(saida)}/${id}/${saida.slice(8,10)}`]=null;
+    if(af&&chk.checked&&r>saida&&!afBloq(r)){for(const d of afDias(r)){const e=reg(id,d);if(e&&!isDeslig(e.c))continue;
       u[`mes/${ymOf(d)}/${id}/${d.slice(8,10)}`]={c:af.c,o:(motivo.value.trim()||'Afastamento')+' (reativação)',...stamp()}}}
     const nota=`Reativado em ${br(r)}${motivo.value.trim()?' — '+motivo.value.trim():''}. Desligamento anterior: ${br(saida)}${c.tipoDeslig?' · '+c.tipoDeslig:''}${c.obsDeslig?' · '+c.obsDeslig:''}${S.user?' · por '+S.user.nome:''}.`;
     u[`colab/${id}/obs`]=(c.obs?c.obs+'\n':'')+nota;
